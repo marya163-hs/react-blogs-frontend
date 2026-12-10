@@ -3,11 +3,15 @@ import { useNavigate, Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
+import useAuthStore from "../store/authStore";
+
 export default function Signup() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+
+  const setUser = useAuthStore((state)=>state.setUser);
 
   const navigate = useNavigate();
 
@@ -32,6 +36,7 @@ export default function Signup() {
   
     if (response.ok && result.success) {
       localStorage.setItem("token", result.token);
+      setUser(result.user);
       navigate("/");
     } else {
       setMessage(result.message || "Signup failed");

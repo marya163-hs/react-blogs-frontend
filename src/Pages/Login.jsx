@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import useAuthStore from "../store/authStore";
 
 function Login () {
 
@@ -8,6 +9,8 @@ function Login () {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+
+  const setUser= useAuthStore((state)=>state.setUser);
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -29,6 +32,7 @@ function Login () {
     if (result.success) {
       setMessage("Login successful");
       localStorage.setItem("token", result.token);
+      setUser(result.user);
       navigate("/")
     } else {
       setMessage(result.message);

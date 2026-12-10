@@ -25,11 +25,13 @@ import {
   PaginationLink,
 } from "@/components/ui/pagination";
 
+import useAuthStore from "../store/authStore";
+
 
 
 export default function Admin () {
   const [activeTab , setActiveTab]=useState("blogs");
-  const [user,setUser]= useState(null);
+  const user= useAuthStore((state)=>state.user);
   const token = localStorage.getItem("token");
 
   const [blogs , setBlogs]=useState([]);
@@ -39,36 +41,6 @@ export default function Admin () {
   const [page, setPage] = useState(1);
   const take = 4;
   const skip = (page - 1) * take;
-
-  useEffect(()=>{
-    if (!token) return;
-
-    async function init(){
-
-      try{
-        const response = await fetch ("http://localhost:5000/api/auth/me",{
-          headers: {
-            Authorization : `Bearer ${token}`
-          },
-        });
-
-        const result= await response.json();
-
-        if (result.success){
-          setUser(result.user);
-        }
-
-      }catch(error){
-        console.log(error);
-      }
-
-    }
-
-    init();
-   
-    
-
-  },[token])
 
   async function fetchblogs(){
 

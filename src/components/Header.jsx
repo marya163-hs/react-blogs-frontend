@@ -6,6 +6,8 @@ import { UserRound } from "lucide-react";
 
 import { LayoutDashboard } from "lucide-react";
 
+import useAuthStore from "../store/authStore";
+
 import {
   Drawer,
   DrawerTrigger,
@@ -19,44 +21,13 @@ import {
 {/* header component*/}
 function Header ({ onCreate }) {
 
-  const [user , setUser] = useState(null);
+  const {user , setUser} = useAuthStore();
   const token = localStorage.getItem("token");
-
-  useEffect(() => {
-
-    if (!token) return;
-    async function init(){
-  
-      try{
-  
-        const response=await fetch ("http://localhost:5000/api/auth/me", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-  
-        const result = await response.json();
-  
-        if (result.success) {
-          setUser(result.user);
-        }
-      }catch(error){
-  
-        console.log(error)
-      }
-    }
-  
-    
-    init()
-    
-      
-  }, [token]);
   
 
   function handlelogout() {
     localStorage.removeItem("token");
     setUser(null);
-    window.location.reload();
   }
 
 

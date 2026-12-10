@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "react-router-dom";
 import { UserRound } from "lucide-react";
+import useAuthStore from "../store/authStore";
 
 export default function Comments({ blogId }) {
 
@@ -11,7 +12,7 @@ export default function Comments({ blogId }) {
 
   const token = localStorage.getItem("token");
 
-  const [user , setUser] = useState(null);
+  const user = useAuthStore((state)=>state.user);
 
 
   const [editingId , setEditingId] =useState(null);
@@ -37,36 +38,6 @@ export default function Comments({ blogId }) {
   useEffect(() => {
     fetchcomments(); 
   }, [blogId]);
-  
-  useEffect(() => {
-
-    if (!token) return;
-    async function init(){
-  
-      try{
-  
-        const response=await fetch ("http://localhost:5000/api/auth/me", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-  
-        const result = await response.json();
-  
-        if (result.success) {
-          setUser(result.user);
-        }
-      }catch(error){
-  
-        console.log(error)
-      }
-    }
-  
-    
-    init()
-    
-      
-  }, [token]);
 
   async function handleSubmit(e) {
     e.preventDefault();

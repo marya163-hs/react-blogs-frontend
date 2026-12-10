@@ -5,8 +5,15 @@ import Login from './Pages/Login'
 import Signup from './Pages/SignUp'
 import Admin from './Pages/Admin'
 import AdminGaurd from './components/AdminGuard'
+import { useEffect } from 'react';
+import useAuthStore from './store/authStore'
 
 function App() {
+
+  const fetchUser = useAuthStore((state)=> state.fetchUser);
+  useEffect(()=>{
+    fetchUser();
+  },[fetchUser])
   return (
     <BrowserRouter>
 

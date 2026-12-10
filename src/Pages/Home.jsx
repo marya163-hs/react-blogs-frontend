@@ -21,6 +21,8 @@ import {
   PaginationLink,
 } from "@/components/ui/pagination";
 
+import useAuthStore from "../store/authStore"
+
 
 
 
@@ -33,7 +35,7 @@ function Home () {
   const [debouncedSearch, setDebouncedSearch]=useState("");
 
 
-  const [user , setUser ]=useState(null);
+  const user =useAuthStore((state)=>state.user);
   const token= localStorage.getItem("token")
 
   const [loading, setLoading]= useState(true)
@@ -52,37 +54,6 @@ function Home () {
 
     return ()=> clearTimeout(timer);
   },[search]);
-
-  
-  useEffect(() => {
-
-    if (!token) return;
-    async function init(){
-
-      try{
-
-        const response=await fetch ("http://localhost:5000/api/auth/me", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-          setUser(result.user);
-        }
-      }catch(error){
-
-        console.log(error)
-      }
-    }
-
-    
-    init()
-    
-      
-  }, [token]);
 
 
   async function fetchblogs(){
