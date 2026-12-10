@@ -14,7 +14,7 @@ import {Button} from "@/components/ui/button";
 
 import RichTextEditor from "./RichTextEditor";
 
-export default function CreateBlog() {
+export default function CreateBlog({ onCreate }) {
 
   const [title , setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -45,7 +45,7 @@ export default function CreateBlog() {
 
     if (response.ok && result.success) {
       alert ("Blog created successfully");
-      window.location.reload();
+      await onCreate();
     }else{
       alert(result.error || "failed to create blog");
     }

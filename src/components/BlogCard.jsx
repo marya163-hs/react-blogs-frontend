@@ -17,7 +17,7 @@ import EditBlog from "./EditBlog";
 
 
 {/*this component use props for each blog information*/}
-function BlogCard ({id , title , description , image , category , date , role}) {
+function BlogCard ({id , title , description , image , category , date , role, onDelete}) {
 
   async function handleDelete() {
 
@@ -41,7 +41,7 @@ function BlogCard ({id , title , description , image , category , date , role}) 
   
     if (response.ok) {
       alert("Blog deleted successfully");
-      window.location.reload();
+      await onDelete();
     } else {
       alert("Delete failed");
     }
@@ -81,7 +81,7 @@ function BlogCard ({id , title , description , image , category , date , role}) 
       {role === "ADMIN" && (
         <div className="flex items-center gap-2">
 
-          <EditBlog id={id}/>
+          <EditBlog id={id} onEdit={onDelete}/>
 
           <Button variant="destructive" onClick={handleDelete}>
             Delete

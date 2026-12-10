@@ -17,26 +17,41 @@ import {
 } from "@/components/ui/drawer";
 
 {/* header component*/}
-function Header () {
+function Header ({ onCreate }) {
 
   const [user , setUser] = useState(null);
   const token = localStorage.getItem("token");
 
-  useEffect(()=> {
-    if (token) {
-      fetch ("http://localhost:5000/api/auth/me",{
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-        .then((res) => res.json())
-        .then((result) => {
-          if (result.success) {
-            setUser(result.user)
-          }
-        })
+  useEffect(() => {
+
+    if (!token) return;
+    async function init(){
+  
+      try{
+  
+        const response=await fetch ("http://localhost:5000/api/auth/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+  
+        const result = await response.json();
+  
+        if (result.success) {
+          setUser(result.user);
+        }
+      }catch(error){
+  
+        console.log(error)
+      }
     }
-  },[token])
+  
+    
+    init()
+    
+      
+  }, [token]);
+  
 
   function handlelogout() {
     localStorage.removeItem("token");
@@ -53,21 +68,18 @@ function Header () {
       <div className=" max-w-7xl mx-auto px-3 md:px-6 py-3 md:py-5 flex items-center justify-between">
 
         {/*logo in header*/}
-        <a href="/" className=" text-2xl font-bold text-slate-900">
+        <Link to="/" onClick={()=> window.scrollTo(0,0)} className=" text-2xl font-bold text-slate-900">
           Blog <span className="text-blue-600">Space</span>
-        </a>
+        </Link>
 
         {/*desktop navigation, hidden in mobile*/}
         <nav className="hidden md:flex items-center gap-8 text-gray-600 font-medium">
 
           {/*home link, when clicked on home open the home page*/}
-          <a href="/" className="hover:text-blue-600 transition" >Home</a>
+          <Link to="/" onClick={()=> window.scrollTo(0,0)} className="hover:text-blue-600 transition" >Home</Link>
 
           {/*blogs link, when clicked on blogs open the blogs page*/}
           <a href="#blogs" className="hover:text-blue-600 transition" >Blogs</a>
-
-          {/*About link, when clicked on About open the about page*/}
-          <a href="#about" className="hover:text-blue-600 transition" >About</a>
 
         </nav>
 
@@ -80,7 +92,7 @@ function Header () {
           </Link>}
           <div className="flex flex-row items-center justify-between gap-5">
           {user && user.role !== "ADMIN" && ( <span className="hidden md:block text-sm">{user.email}</span>)}
-          {user && user.role === "ADMIN" && <div className="hidden md:block"> <CreateBlog/> </div>}
+          {user && user.role === "ADMIN" && <div className="hidden md:block"> <CreateBlog onCreate={onCreate}/> </div>}
 
           {user?.role === "ADMIN" && (
             <Link to="/admin" className="hidden md:flex items-center gap-2">
@@ -129,7 +141,7 @@ function Header () {
 
                   )}
 
-                  {user && user.role==="ADMIN" && (<CreateBlog/>)}
+                  {user && user.role==="ADMIN" && (<CreateBlog onCreate={onCreate}/>)}
 
                   <div className="flex flex-col gap-5 p-6">
 
@@ -139,10 +151,6 @@ function Header () {
 
                     <DrawerClose render={<a href="#blogs" />} nativeButton={false}>
                       Blogs
-                    </DrawerClose>
-
-                    <DrawerClose render={<a href="#about" />} nativeButton={false}>
-                      About
                     </DrawerClose>
 
                     {!user && (

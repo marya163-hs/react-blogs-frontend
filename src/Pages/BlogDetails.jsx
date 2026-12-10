@@ -18,9 +18,25 @@ function BlogDetails() {
 
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/blogs/${id}`)
-      .then(res => res.json())
-      .then(result => setBlog(result.data));
+
+    async function init(){
+
+      try{
+
+        const response= await fetch(`http://localhost:5000/api/blogs/${id}`);
+        const result = await response.json();
+
+        if (result.success){
+          setBlog(result.data)
+        }
+
+      }catch (error) {
+        console.log(error)
+      }
+    }
+
+    init();
+  
   }, [id]);
 
   if (!blog) {
@@ -50,9 +66,9 @@ function BlogDetails() {
 
           <hr className="mb-6" />
 
-          <p className="text-gray-700 leading-relaxed">
-            <div dangerouslySetInnerHTML={{__html:cleanContent}}/>
-          </p>
+      
+          <div dangerouslySetInnerHTML={{__html:cleanContent}}  className="text-gray-700 leading-relaxed [&_h1]:text-3xl [&_ol]:list-decimal [&_ol]:pl-4 [&_ul]:list-disc [&_ul]:pl-4 [&_p]:mb-4"/>
+  
 
       </div>
 

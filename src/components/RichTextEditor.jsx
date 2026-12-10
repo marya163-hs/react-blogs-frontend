@@ -38,7 +38,7 @@ export default function RichTextEditor ({ content = "", onChange}) {
         <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleBulletList().run()}>List</Button>
       </div>
 
-      <EditorContent editor={editor}/>
+      <EditorContent editor={editor} className="[&_h1]:text-3xl [&_ol]:list-decimal [&_ol]:pl-4 [&_ul]:list-disc [&_ul]:pl-4 [&_p]:mb-4"/>
     </div>
   )
 }

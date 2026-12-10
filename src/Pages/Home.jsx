@@ -25,11 +25,13 @@ import {
 
 
 {/*home component*/}
-function Home () {
+function Home () {  
 
   const [blogs,setBlogs]=useState([])
 
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch]=useState("");
+
 
   const [user , setUser ]=useState(null);
   const token= localStorage.getItem("token")
@@ -42,65 +44,81 @@ function Home () {
   const take = 4;
   const skip = (page - 1) * take;
 
+  useEffect(()=>{
+    const timer = setTimeout(()=>{
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 500);
+
+    return ()=> clearTimeout(timer);
+  },[search]);
+
   
-useEffect(() => {
-  if (token) {
-    fetch("http://localhost:5000/api/auth/me", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    })
-      .then(res => res.json())
-      .then(result => {
+  useEffect(() => {
+
+    if (!token) return;
+    async function init(){
+
+      try{
+
+        const response=await fetch ("http://localhost:5000/api/auth/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const result = await response.json();
+
         if (result.success) {
           setUser(result.user);
         }
-      });
-  }
-}, [token]);
+      }catch(error){
 
-
-  //this code run when the page is displayed for first time
-  useEffect(()=> {
-
-    //function for get article from backend
-    async function fetchBlogs(){
-
-      try {
-
-        //send request to backend api 
-        const response = await fetch(`http://localhost:5000/api/blogs?take=${take}&skip=${skip}&search=${encodeURIComponent(search)}`)
-
-        //change request to json file
-        const result = await response.json()
-
-        //is the request successfull?
-        if (!response.ok || !result.success) {
-          throw new Error(result.error || "دریافت مقاله ها ناموفق بود. ")
-        }
-
-        setBlogs(result.data)
-
-      }catch(err){
-
-        setError(err.message)
-
-      }finally{
-
-        setLoading(false)
-
+        console.log(error)
       }
     }
 
-    fetchBlogs()
+    
+    init()
+    
+      
+  }, [token]);
 
-  },[search, page])
+
+  async function fetchblogs(){
+
+    try {
+
+      //send request to backend api 
+      const response = await fetch(`http://localhost:5000/api/blogs?take=${take}&skip=${skip}&search=${encodeURIComponent(debouncedSearch)}`)
+
+      //change request to json file
+      const result = await response.json()
+
+      //is the request successfull?
+      if (result.success) {
+        setBlogs(result.data);
+      }
+
+
+    }catch(err){
+
+      setError(err.massage);
+    }finally{
+      setLoading(false);
+    }
+  }
+
+  //this code run when the page is displayed for first time
+  useEffect(()=> {    
+    fetchblogs();
+  },[debouncedSearch, page])
 
   return (
     <>
 
       {/*show header of site*/}
-      <Header/>
+      <Header onCreate={fetchblogs}/>
 
       {/*main content of page*/}
       <main>
@@ -145,9 +163,8 @@ useEffect(() => {
               <Input type="search" placeholder="Search..." value={search}
                      onChange={(e) =>{ 
                         setSearch(e.target.value);
-                        setPage(1);
+                      
                      }} />
-              <Button>Search</Button>
             </Field>
 
             <p className="text-gray-500">
@@ -179,12 +196,10 @@ useEffect(() => {
 
           {/*article card display grid*/}
           {!loading && !error && blogs.length > 0 && (
-             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
              {/*with using map we create for each blog one card*/}
              {blogs
-              .filter((blog) => blog.title.toLowerCase().includes(search.toLowerCase()))
-             
               .map((blog)=>(
                 <BlogCard 
                   key={blog.id}
@@ -195,6 +210,7 @@ useEffect(() => {
                   image={blog.imageLink}
                   category="Article"
                   date={new Date(blog.createdAt).toLocaleDateString()}
+                  onDelete={fetchblogs}
                 />
              ))}
 

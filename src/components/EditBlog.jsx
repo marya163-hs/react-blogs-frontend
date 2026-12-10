@@ -17,7 +17,7 @@ import RichTextEditor from "./RichTextEditor";
 
 
 
-export default function EditBlog({id}) {
+export default function EditBlog({id , onEdit}) {
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -26,16 +26,29 @@ export default function EditBlog({id}) {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/blogs/${id}`)
-      .then(res => res.json())
-      .then(result => {
-        if (result.success) {
+
+    async function init(){
+
+      try{
+        const response = await fetch (`http://localhost:5000/api/blogs/${id}`)
+
+        const result = await response.json();
+
+        if (result.success){
           setTitle(result.data.title);
           setDescription(result.data.description);
           setContent(result.data.content);
           setImageLink(result.data.imageLink || "");
         }
-      });
+      }catch (error){
+        console.log(error);
+        
+      }
+    }
+
+    init();
+     
+  
   }, [id]);
 
   async function handleEdit() {
@@ -61,7 +74,7 @@ export default function EditBlog({id}) {
   
     if (response.ok) {
       alert("Blog updated successfully");
-      window.location.reload();
+      await onEdit();
     } else {
       alert("Update failed");
     }

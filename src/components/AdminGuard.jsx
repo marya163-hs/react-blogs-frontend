@@ -15,19 +15,30 @@ export default function AdminGaurd({children}) {
       return
     }
 
-    fetch("http://localhost:5000/api/auth/me",{
-      headers:{
-        Authorization:`Bearer ${token}`
-      }
-    })
-      .then (res => res.json())
-      .then(result=> {
+    async function init(){
+
+      try {
+        const response= await fetch ("http://localhost:5000/api/auth/me",{
+          headers:{
+            Authorization:`Bearer ${token}`
+          }
+        })
+
+        const result= await response.json();
+
         if (result.success){
           setUser(result.user);
         }
-      })
-      .catch(error=>console.log(error))
-      .finally(() =>setLoading(false))
+      }catch(error){
+        console.log(error);
+      }finally{
+        setLoading(false)
+      }
+    }
+
+    init();
+      
+     
   },[token]);
 
   if(loading) {return <p>loading...</p>;}

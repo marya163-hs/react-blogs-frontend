@@ -17,32 +17,56 @@ export default function Comments({ blogId }) {
   const [editingId , setEditingId] =useState(null);
   const [editContent , setEditContent]=useState("");
 
-  useEffect(() => {
-    fetch(`http://localhost:5000/api/blogs/${blogId}/comments`)
-      .then(res => res.json())
-      .then(result => {
-        console.log(result);
-  
-        if (result.success) {
-          setComments(result.data);
-        }
-      });
-  }, [blogId]);
 
-  useEffect(()=>{
+  async function fetchcomments(){
+
+    try{
+
+      const response= await fetch(`http://localhost:5000/api/blogs/${blogId}/comments`);
+      const result = await response.json();
+
+      if (result.success){
+        setComments(result.data)
+      }
+
+    }catch (error) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    fetchcomments(); 
+  }, [blogId]);
+  
+  useEffect(() => {
 
     if (!token) return;
-
-    fetch ("http://localhost:5000/api/auth/me", {
-      headers: { Authorization: `Bearer ${token}`}
-    })
-      .then (res => res.json())
-      .then(result => {
+    async function init(){
+  
+      try{
+  
+        const response=await fetch ("http://localhost:5000/api/auth/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+  
+        const result = await response.json();
+  
         if (result.success) {
           setUser(result.user);
         }
-      });
-  },[token])
+      }catch(error){
+  
+        console.log(error)
+      }
+    }
+  
+    
+    init()
+    
+      
+  }, [token]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -64,7 +88,7 @@ export default function Comments({ blogId }) {
   
     if (response.ok) {
       setContent("");
-      window.location.reload();
+      await fetchcomments();
     } else {
       alert("Failed to post comment");
     }
@@ -99,7 +123,8 @@ export default function Comments({ blogId }) {
       })
     });
     if (response.ok) {
-      window.location.reload();
+      await fetchcomments();
+      setEditingId(null);
     }else{
       alert ("failed to edit comment")
     }
@@ -107,7 +132,7 @@ export default function Comments({ blogId }) {
 
 
   return (
-    <div className="mt-10 border-t pt-6">
+    <div className="mt-10 pt-6 max-w-2xl mx-auto">
   
       <h2 className="text-2xl font-bold mb-6">
         Comments
@@ -124,10 +149,12 @@ export default function Comments({ blogId }) {
             onChange={(e) => setContent(e.target.value)}
             required
           />
+          <div className="flex justify-end">
+            <Button type="submit" className="px-4 py-4 bg-blue-900">
+              Post Comment
+            </Button>
 
-          <Button type="submit">
-            Post Comment
-          </Button>
+            </div>
         </form>
 
       ) : (
@@ -142,66 +169,69 @@ export default function Comments({ blogId }) {
       {comments.length === 0 && (
         <p>No comments yet.</p>
       )}
-  
-      {comments.map((comment) => (
-        <div key={comment.id} className="border rounded-lg p-4 mb-4">
 
-          <div className="flex items-center gap-3 mb-4">
-            <UserRound className="w-8 h-8 text-blue-600 shrink-0"></UserRound>
+      <div className="space-y-4">
+          {comments.map((comment) => (
+            <div key={comment.id} className="border rounded-lg p-4 mb-4">
 
-            <div className="min-w-0">
+              <div className="flex items-center gap-3 mb-4">
+                <UserRound className="w-8 h-8 text-blue-600 shrink-0"></UserRound>
 
-              <p className="text-sm md:text-base font-semibold break-all">
-                {comment.author.email}
-              </p>
+                <div className="min-w-0">
 
-              <p className="text-sm text-gray-600">
-                {new Date(comment.createdAt).toLocaleDateString()}
-              </p>
-            </div>
-          </div>
+                  <p className="text-sm md:text-base font-semibold break-all">
+                    {comment.author.email}
+                  </p>
 
-          {editingId === comment.id ? (
-            <div className="flex flex-col gap-3">
-
-              <Textarea value={editContent} onChange={(e) => setEditContent(e.target.value)}/>
-
-              <div className="flex gap-2">
-
-                <Button onClick={()=> handleEdit(comment.id)}>
-                  Save
-                </Button>
-
-                <Button variant="outline" onClick={() => setEditingId(null)}>
-                  Cancel
-                </Button>
+                  <p className="text-sm text-gray-600">
+                    {new Date(comment.createdAt).toLocaleDateString()}
+                  </p>
+                </div>
               </div>
+
+              {editingId === comment.id ? (
+                <div className="flex flex-col gap-3">
+
+                  <Textarea value={editContent} onChange={(e) => setEditContent(e.target.value)}/>
+
+                  <div className="flex gap-2">
+
+                    <Button onClick={()=> handleEdit(comment.id)}>
+                      Save
+                    </Button>
+
+                    <Button variant="outline" onClick={() => setEditingId(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ):(
+                <p className="break-words">
+                  {comment.content}
+                </p>
+              )}
+
+              {user && user.id === comment.authorId && (
+                <Button variant="outline" size="sm" className="mt-3 mr-2" onClick={()=> {
+                  setEditingId(comment.id);
+                  setEditContent(comment.content);
+                }}
+                >
+                  Edit
+                </Button>
+              )}
+
+              {user && ( user.id === comment.authorId || user.role ==="ADMIN" ) && (
+                <Button variant = "destructive" size="sm" className="mt-3" onClick={() => handleDelete(comment.id)}>
+                  Delete
+                </Button>
+              
+              )}
+      
             </div>
-          ):(
-            <p className="break-words">
-              {comment.content}
-            </p>
-          )}
+          ))}
 
-          {user && user.id === comment.authorId && (
-            <Button variant="outline" size="sm" className="mt-3 mr-2" onClick={()=> {
-              setEditingId(comment.id);
-              setEditContent(comment.content);
-            }}
-            >
-              Edit
-            </Button>
-          )}
-
-          {user && ( user.id === comment.authorId || user.role ==="ADMIN" ) && (
-            <Button variant = "destructive" size="sm" className="mt-3" onClick={() => handleDelete(comment.id)}>
-              Delete
-            </Button>
-           
-          )}
-  
-        </div>
-      ))}
+      </div>
   
     </div>
   );
