@@ -5,19 +5,38 @@ import { Button } from "@/components/ui/button";
 
 import useAuthStore from "../store/authStore";
 
+import { useForm } from "react-hook-form";
+import {z} from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const signupSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(6,"Minimum 6 Characters"),
+
+  confirmPassword: z.string()
+}).refine((data)=> data.password === data.confirmPassword,{
+  message: "passwords do not match",
+  path: ["confirmPassword"]
+});
+
 export default function Signup() {
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const {
+    register,
+    handleSubmit,
+    formState:{errors}
+  }= useForm({
+    resolver:zodResolver(signupSchema)
+  });
+
   const [message, setMessage] = useState("");
 
   const setUser = useAuthStore((state)=>state.setUser);
 
   const navigate = useNavigate();
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-  
+  async function handleSignUp(data) {
+    
     const response = await fetch(
       "http://localhost:5000/api/auth/signup",
       {
@@ -26,8 +45,8 @@ export default function Signup() {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          email,
-          password
+          email: data.email,
+          password: data.password
         })
       }
     );
@@ -50,21 +69,42 @@ export default function Signup() {
         Create Account
       </h1>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form noValidate onSubmit={handleSubmit(handleSignUp)} className="flex flex-col gap-4">
 
         <Input
           type="email"
           placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          {...register("email")}
         />
+        {errors.email && (
+          <p className="text-red-500 text-sm">
+            {errors.email.message}
+          </p>
+        )}
 
         <Input
           type="password"
           placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          {...register("password")}
         />
+        {errors.password && (
+          <p className="text-red-500 text-sm">
+            {errors.password.message}
+          </p>
+        )}
+
+        <Input
+          type="password"
+          placeholder="Confirm Password"
+          {...register("confirmPassword")}
+
+        />
+
+        {errors.confirmPassword && (
+          <p className="text-red-500 text-sm">
+            {errors.confirmPassword.message}
+          </p>
+        )}
 
         <Button type="submit">
           Sign Up

@@ -5,8 +5,6 @@ import {
   SheetDescription,
   SheetTrigger,
 }from "@/components/ui/sheet";
-
-import { useState } from "react";
 import { Input } from "@/components/ui/input";
 
 import {Button} from "@/components/ui/button";
@@ -14,14 +12,38 @@ import {Button} from "@/components/ui/button";
 
 import RichTextEditor from "./RichTextEditor";
 
+import {useForm, Controller} from "react-hook-form";
+import { z } from "zod";
+import {zodResolver } from "@hookform/resolvers/zod";
+
+const blogSchema= z.object({
+  title: z.string().trim().min(1,"title is required"),
+  description: z.string().trim().min(1, "description is required"),
+  content: z.string().refine(
+    (value) => value.replace(/<[^>]*>/g, "").trim().length >0,
+    {message : "Content is required"}
+  ),
+  imageLink: z.string().optional()
+})
+
 export default function CreateBlog({ onCreate }) {
 
-  const [title , setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [imageLink , setImageLink] = useState ("");
-  const [content , setContent] = useState("");
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: {errors}
+  }= useForm({
+    resolver: zodResolver(blogSchema),
+    defaultValues:{
+      title: "",
+      description: "",
+      content:"",
+      imageLink:""
+    }
+  })
 
-  async function handleSubmit () {
+  async function handleCreate (data) {
     const token = localStorage.getItem("token");
     console.log("token exists:" , !!token);
 
@@ -32,12 +54,7 @@ export default function CreateBlog({ onCreate }) {
         Authorization  : `Bearer ${token}`,
 
       },
-      body : JSON .stringify({
-        title,
-        description,
-        content,
-        imageLink,
-      }),
+      body : JSON .stringify(data),
     });
 
     const result= await response.json();
@@ -68,15 +85,41 @@ export default function CreateBlog({ onCreate }) {
             Create and Publish a new article.
           </SheetDescription>
 
-          <Input placeholder="Title of article" value={title} onChange={(e) => setTitle(e.target.value)}/>
+          <form noValidate onSubmit={handleSubmit(handleCreate)}>
 
-          <Input placeholder="description" value={description} onChange={(e) => setDescription(e.target.value)}/>
+              <Input placeholder="Title of article" {...register("title")}/>
+              {errors.title && (
+                <p className="text-red-500 text-sm">
+                  {errors.title.message}
+                </p>
+              )}
+
+              <Input placeholder="description" {...register("description")}/>
+              {errors.description && (
+                <p className="text-red-500 text-sm">
+                  {errors.description.message}
+                </p>
+              )}
+              
+              <Controller 
+                name="content"
+                control={control}
+                render= {({field})=>(
+                  <RichTextEditor content={field.value} onChange={field.onChange}/>
           
-          <RichTextEditor content={content} onChange={setContent}/>
+                )}
+              />
+              {errors.content && (
+                <p className="text-red-500 text-sm">
+                  {errors.content.message}
+                </p>
+              )}
 
-          <Input placeholder="Image Link" value={imageLink} onChange={(e) => setImageLink(e.target.value)}/>
+              <Input placeholder="Image Link" {...register("imageLink")}/>
 
-          <Button type="button" onClick={handleSubmit}>Publish</Button>
+              <Button type="submit">Publish</Button>
+
+          </form>
 
 
         </SheetHeader>
