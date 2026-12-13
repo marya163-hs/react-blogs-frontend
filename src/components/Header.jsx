@@ -63,7 +63,14 @@ function Header ({ onCreate }) {
           </Link>}
           <div className="flex flex-row items-center justify-between gap-5">
           {user && user.role !== "ADMIN" && ( <span className="hidden md:block text-sm">{user.email}</span>)}
-          {user && user.role === "ADMIN" && <div className="hidden md:block"> <CreateBlog onCreate={onCreate}/> </div>}
+          {user && user.role === "ADMIN" && 
+                    <div className="hidden md:block"> 
+
+                        <Link to="/blogs/create"> 
+                            <Button> Create Blog </Button>
+                        </Link>
+
+                      </div>}
 
           {user?.role === "ADMIN" && (
             <Link to="/admin" className="hidden md:flex items-center gap-2">
@@ -112,7 +119,10 @@ function Header ({ onCreate }) {
 
                   )}
 
-                  {user && user.role==="ADMIN" && (<CreateBlog onCreate={onCreate}/>)}
+                  {user && user.role==="ADMIN" && (
+                      <Link to="/blogs/create"> 
+                            <Button> Create Blog </Button>
+                      </Link>)}
 
                   <div className="flex flex-col gap-5 p-6">
 

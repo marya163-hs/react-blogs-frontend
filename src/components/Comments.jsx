@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { UserRound } from "lucide-react";
 import useAuthStore from "../store/authStore";
 
+import { toast } from "sonner";
+
 export default function Comments({ blogId }) {
 
   const [comments, setComments] = useState([]);
@@ -60,8 +62,9 @@ export default function Comments({ blogId }) {
     if (response.ok) {
       setContent("");
       await fetchcomments();
+      toast.success("comment posted successfully")
     } else {
-      alert("Failed to post comment");
+      toast.error("Failed to post comment");
     }
   }
 
@@ -75,8 +78,9 @@ export default function Comments({ blogId }) {
 
     if (response.ok) {
       setComments(comments.filter(comment => comment.id !== id));
+      toast.success("comment deleted successfully")
     }else{
-      alert ("failde to delete comment.")
+      toast.error ("failed to delete comment.")
     }
   }
 
@@ -96,8 +100,9 @@ export default function Comments({ blogId }) {
     if (response.ok) {
       await fetchcomments();
       setEditingId(null);
+      toast.success("comment updated successfully")
     }else{
-      alert ("failed to edit comment")
+      toast.error ("failed to edit comment")
     }
   }
 

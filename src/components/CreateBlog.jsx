@@ -1,10 +1,4 @@
-import {
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-  SheetTrigger,
-}from "@/components/ui/sheet";
+
 import { Input } from "@/components/ui/input";
 
 import {Button} from "@/components/ui/button";
@@ -16,6 +10,10 @@ import {useForm, Controller} from "react-hook-form";
 import { z } from "zod";
 import {zodResolver } from "@hookform/resolvers/zod";
 
+import { useNavigate } from "react-router-dom";
+
+import { toast } from "sonner";
+
 const blogSchema= z.object({
   title: z.string().trim().min(1,"title is required"),
   description: z.string().trim().min(1, "description is required"),
@@ -26,7 +24,9 @@ const blogSchema= z.object({
   imageLink: z.string().optional()
 })
 
-export default function CreateBlog({ onCreate }) {
+export default function CreateBlog() {
+
+  const navigate = useNavigate();
 
   const {
     register,
@@ -61,10 +61,10 @@ export default function CreateBlog({ onCreate }) {
     
 
     if (response.ok && result.success) {
-      alert ("Blog created successfully");
-      await onCreate();
+      toast.success ("Blog created successfully");
+      navigate("/")
     }else{
-      alert(result.error || "failed to create blog");
+      toast.error (result.error || "failed to create blog");
     }
   }
   
@@ -72,20 +72,18 @@ export default function CreateBlog({ onCreate }) {
   return(
     
       
-      <SheetTrigger>
-        <Button>Create Blog</Button>
+      <div className="max-w-4xl mx-auto p-6">
+
+          <h1 className="text-3xl font-bold">
+            Create Blog
+          </h1>
+
+          <p className="text-gray-500 mb-6 mt-2">
+            Create and Publish a new article.
+          </p>
       
 
-      <SheetContent side="right" className="overflow-y-auto">
-        <SheetHeader>
-          
-          <SheetTitle >Create Blog</SheetTitle>
-
-          <SheetDescription className="mb-6 mt-2">
-            Create and Publish a new article.
-          </SheetDescription>
-
-          <form noValidate onSubmit={handleSubmit(handleCreate)}>
+          <form noValidate className="space-y-4" onSubmit={handleSubmit(handleCreate)}>
 
               <Input placeholder="Title of article" {...register("title")}/>
               {errors.title && (
@@ -122,9 +120,7 @@ export default function CreateBlog({ onCreate }) {
           </form>
 
 
-        </SheetHeader>
-      </SheetContent>
-      </SheetTrigger>
+      </div>
     
   )
 }

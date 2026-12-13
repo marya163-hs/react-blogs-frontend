@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard,Users , FileText , UserRound } from "lucide-react";
-
-import CreateBlog from "../components/CreateBlog";
 import BlogCard from "../components/BlogCard";
 
 import {
@@ -158,7 +156,9 @@ export default function Admin () {
             <h2 className="text-xl font-bold">
               Manage Blogs
             </h2>
-            <CreateBlog onCreate={fetchblogs}/>
+            <Link to ="/blogs/create">
+              <Button>Create Blog</Button>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

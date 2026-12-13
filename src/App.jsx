@@ -8,6 +8,10 @@ import AdminGaurd from './components/AdminGuard'
 import { useEffect } from 'react';
 import useAuthStore from './store/authStore'
 
+import { Toaster } from "sonner"
+import CreateBlog from './components/CreateBlog'
+import EditBlog from './components/EditBlog'
+
 function App() {
 
   const fetchUser = useAuthStore((state)=> state.fetchUser);
@@ -28,9 +32,23 @@ function App() {
               <Admin/>
             </AdminGaurd>}
         />
+        <Route  path='/blogs/create' 
+                element={
+                  <AdminGaurd>
+                    <CreateBlog/>
+                  </AdminGaurd>
+                }/>
+        <Route  path='/blogs/:id/edit' 
+                element={
+                  <AdminGaurd>
+                    <EditBlog/>
+                  </AdminGaurd>
+                }/>
 
 
       </Routes>
+
+      <Toaster position="top-right" richColors/>
     
     
     </BrowserRouter>

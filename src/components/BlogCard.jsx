@@ -13,7 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-import EditBlog from "./EditBlog";
+import { toast } from "sonner";
 
 
 {/*this component use props for each blog information*/}
@@ -40,10 +40,10 @@ function BlogCard ({id , title , description , image , category , date , role, o
     );
   
     if (response.ok) {
-      alert("Blog deleted successfully");
+      toast.success("Blog deleted successfully");
       await onDelete();
     } else {
-      alert("Delete failed");
+      toast.error("Delete failed");
     }
   }
 
@@ -81,7 +81,9 @@ function BlogCard ({id , title , description , image , category , date , role, o
       {role === "ADMIN" && (
         <div className="flex items-center gap-2">
 
-          <EditBlog id={id} onEdit={onDelete}/>
+          <Link to={`/blogs/${id}/edit`}>
+            <Button variant="outline">Edit</Button>
+          </Link>
 
           <Button variant="destructive" onClick={handleDelete}>
             Delete
