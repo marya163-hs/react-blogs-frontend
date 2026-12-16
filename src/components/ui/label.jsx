@@ -3,9 +3,9 @@ import { cn } from "cn"
 import { LabelContext, Label as LabelPrimitive } from "react-aria-components";
 
 function Label({
-  className,
-  htmlFor,
-  slot,
+  className="",
+  htmlFor = undefined,
+  slot= undefined,
   ...props
 }) {
   const label = (

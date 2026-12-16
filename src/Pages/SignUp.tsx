@@ -19,13 +19,15 @@ const signupSchema = z.object({
   path: ["confirmPassword"]
 });
 
+type SignUpData = z.infer<typeof signupSchema>;
+
 export default function Signup() {
 
   const {
     register,
     handleSubmit,
     formState:{errors}
-  }= useForm({
+  }= useForm<SignUpData>({
     resolver:zodResolver(signupSchema)
   });
 
@@ -35,7 +37,7 @@ export default function Signup() {
 
   const navigate = useNavigate();
 
-  async function handleSignUp(data) {
+  async function handleSignUp(data: SignUpData) {
     
     const response = await fetch(
       "http://localhost:5000/api/auth/signup",

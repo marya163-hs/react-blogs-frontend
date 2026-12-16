@@ -11,7 +11,7 @@ import {
 } from "react-aria-components";
 
 function Table({
-  className,
+  className="",
   ...props
 }) {
   return (
@@ -30,7 +30,7 @@ function Table({
 
 function TableHeader(
   {
-    className,
+    className="",
     ...props
   }
 ) {
@@ -45,7 +45,7 @@ function TableHeader(
 
 function TableBody(
   {
-    className,
+    className="",
     ...props
   }
 ) {
@@ -81,7 +81,7 @@ function TableFooter(
 
 function TableRow(
   {
-    className,
+    className="",
     ...props
   }
 ) {
@@ -98,7 +98,7 @@ function TableRow(
 }
 
 function TableHead({
-  className,
+  className="",
   ...props
 }) {
   return (
@@ -114,7 +114,7 @@ function TableHead({
 }
 
 function TableCell({
-  className,
+  className="",
   ...props
 }) {
   return (

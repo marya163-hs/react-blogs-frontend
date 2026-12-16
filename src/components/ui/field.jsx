@@ -74,7 +74,7 @@ const fieldVariants = cva(
 )
 
 function Field({
-  className,
+  className="",
   orientation = "vertical",
   ...props
 }) {

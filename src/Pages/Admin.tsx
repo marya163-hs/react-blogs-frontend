@@ -25,6 +25,22 @@ import {
 
 import useAuthStore from "../store/authStore";
 
+interface Blog {
+  id:number;
+  title: string;
+  description: string;
+  imageLink: string | null;
+  createdAt: string;
+}
+
+interface User {
+  id:number;
+  email: string;
+  role: "ADMIN" | "USER";
+  createdAt: string;
+
+}
+
 
 
 export default function Admin () {
@@ -32,9 +48,9 @@ export default function Admin () {
   const user= useAuthStore((state)=>state.user);
   const token = localStorage.getItem("token");
 
-  const [blogs , setBlogs]=useState([]);
+  const [blogs , setBlogs]=useState<Blog[]>([]);
 
-  const [users , setUsers]=useState([]);
+  const [users , setUsers]=useState<User[]>([]);
 
   const [page, setPage] = useState(1);
   const take = 4;
@@ -87,7 +103,7 @@ export default function Admin () {
 
   },[activeTab, token])
 
-  async function handleDeleteUser(id){
+  async function handleDeleteUser(id: number){
     if (!confirm ("are you sure to delete this user?")) return;
     
     const response= await fetch(`http://localhost:5000/api/users/${id}`, {

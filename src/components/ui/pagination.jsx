@@ -5,7 +5,7 @@ import { LinkButton } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Pagination({
-  className,
+  className="",
   ...props
 }) {
   return (
@@ -20,7 +20,7 @@ function Pagination({
 }
 
 function PaginationContent({
-  className,
+  className="",
   ...props
 }) {
   return (
@@ -39,7 +39,7 @@ function PaginationItem({
 }
 
 function PaginationLink({
-  className,
+  className="",
   isActive,
   size = "icon",
   ...props

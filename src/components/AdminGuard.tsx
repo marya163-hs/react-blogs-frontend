@@ -3,8 +3,14 @@ import { Navigate } from "react-router-dom";
 
 import useAuthStore from "../store/authStore";
 
+import type { ReactNode } from "react";
 
-export default function AdminGaurd({children}) {
+interface adminGuardProps {
+  children : ReactNode;
+}
+
+
+export default function AdminGaurd({children}: adminGuardProps) {
 
   const user=useAuthStore((state)=>state.user);
   const loading= useAuthStore((state)=>state.loading)

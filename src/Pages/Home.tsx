@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
+import type React from "react";
+
 import {
   Pagination,
   PaginationContent,
@@ -23,13 +25,22 @@ import {
 
 import useAuthStore from "../store/authStore"
 
+interface Blog{
+  id:number;
+  title: string;
+  description: string;
+  content: string;
+  imageLink: string| null;
+  category:string;
+  createdAt: string;
+}
 
 
 
 {/*home component*/}
 function Home () {  
 
-  const [blogs,setBlogs]=useState([])
+  const [blogs,setBlogs]=useState<Blog[]>([])
 
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch]=useState("");
@@ -73,8 +84,9 @@ function Home () {
 
 
     }catch(err){
-
-      setError(err.massage);
+      if (err instanceof Error){
+        setError(err.message);
+      }
     }finally{
       setLoading(false);
     }
@@ -89,7 +101,7 @@ function Home () {
     <>
 
       {/*show header of site*/}
-      <Header onCreate={fetchblogs}/>
+      <Header/>
 
       {/*main content of page*/}
       <main>
@@ -132,7 +144,7 @@ function Home () {
 
             <Field orientation="horizontal">
               <Input type="search" placeholder="Search..." value={search}
-                     onChange={(e) =>{ 
+                     onChange={(e: React.ChangeEvent<HTMLInputElement>) =>{ 
                         setSearch(e.target.value);
                       
                      }} />

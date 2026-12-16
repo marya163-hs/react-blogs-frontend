@@ -36,7 +36,7 @@ function CardHeader({
 }
 
 function CardTitle({
-  className,
+  className="",
   ...props
 }) {
   return (
@@ -52,7 +52,7 @@ function CardTitle({
 }
 
 function CardDescription({
-  className,
+  className="",
   ...props
 }) {
   return (

@@ -1,0 +1,114 @@
+import {useEditor, EditorContent} from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useEffect } from "react";
+import { useState } from "react";
+
+import { TableKit } from "@tiptap/extension-table";
+
+import type React from "react";
+
+interface EditorProps {
+  content: string;
+  onChange: (value: string)=> void;
+}
+
+export default function RichTextEditor ({ content, onChange}: EditorProps ) {
+
+  const [url, setUrl]=useState<string>("");
+  const [showLink, setShowLink]=useState<boolean>(false);
+
+  const editor = useEditor({
+    extensions: [StarterKit, TableKit],
+    content: content,
+    onUpdate: ({ editor }) => {onChange (editor.getHTML());
+    },
+    editorProps:{
+      attributes: {
+        class: "min-h-[200px] outline-none", 
+      }
+    }
+  })
+
+  useEffect(() => {
+    if (editor && editor.getHTML() !== content) {
+      editor.commands.setContent(content, {
+        emitUpdate: false
+      });
+    }
+  }, [content, editor]);
+  
+  if (!editor){
+    return null;
+  }
+
+  const text= editor.getText().trim();
+
+  const wordCount= text ? text.split(/\s+/).length : 0;
+
+  const addLink = () => {
+
+    if (!url.trim()) return;
+
+    editor.chain().focus().setLink({href: url}).run();
+
+    setUrl("");
+    setShowLink(false)
+  }
+
+  return (
+    <div className="border rounded-md p-3">
+
+      <div className="flex gap-4 border-b pb-2 mb-3">
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleBold().run()}>B</Button>
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleItalic().run()}>I</Button>
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:1}).run()}>H1</Button>
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:2}).run()}>H2</Button>
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:3}).run()}>H3</Button>
+        <Button type="button" onClick={()=> setShowLink (!showLink)}>Link</Button>
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().insertTable({ rows:3, cols:3, withHeaderRow: true}).run()}>Table</Button>
+        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleBulletList().run()}>List</Button>
+      </div>
+
+      {showLink && (
+        <div className="flex gap-2 mb-3">
+          <Input placeholder="Enter URL" value={url} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUrl (e.target.value)}/>
+
+          <Button type="button" onClick={addLink}> Add Link</Button>
+
+        </div>
+      )}
+
+      <EditorContent editor={editor} 
+          className="
+            [&_h1]:text-3xl
+            [&_h2]:text-2xl
+            [&_h3]:text-xl 
+            [&_ol]:list-decimal 
+            [&_ol]:list-inside 
+            [&_ol]:pl-6
+            [&_ul]:list-disc
+            [&_ul]:list-inside 
+            [&_ul]:pl-6
+            [&_li]:list-item
+            [&_li>p]:inline
+            [&_li]:my-1
+            [&_p]:mb-4 
+            [&_table]:w-full 
+            [&_table]:border-collapse 
+            [&_td]:border 
+            [&_td]:border-gray-400 
+            [&_td]:p-2 [&_th]:border 
+            [&_th]:border-gray-400 
+            [&_th]:p-2 
+            [&_th]:bg-gray-100
+            [&_a]:text-blue-600
+            [&_a]:underline "/>
+
+      <p className="text-sm text-gray-500 text-right mt-3">
+        Words : {wordCount}
+      </p>
+    </div>
+  )
+}

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/drawer";
 
 {/* header component*/}
-function Header ({ onCreate }) {
+function Header () {
 
   const {user , setUser} = useAuthStore();
   const token = localStorage.getItem("token");

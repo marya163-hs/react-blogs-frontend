@@ -12,13 +12,15 @@ const loginSchema = z.object({
   password: z.string().min(6, "password must be at least 6 characters")
 })
 
+type LoginData = z.infer<typeof loginSchema>;
+
 function Login () {
 
   const {
     register,
     handleSubmit,
     formState:{errors}
-  }=useForm({
+  }=useForm<LoginData>({
     resolver: zodResolver(loginSchema)
   });
 
@@ -27,7 +29,7 @@ function Login () {
 
   const setUser= useAuthStore((state)=>state.setUser);
 
-  async function handleLogin(data) {
+  async function handleLogin(data: LoginData) {
 
     const response = await fetch(
       "http://localhost:5000/api/auth/login",

@@ -17,7 +17,7 @@ function useDrawer() {
 function Drawer({
   modal = true,
   showSwipeHandle = false,
-  snapPoints,
+  snapPoints= undefined,
   swipeDirection = "down",
   ...props
 }) {
@@ -92,7 +92,7 @@ function DrawerSwipeHandle({
 }
 
 function DrawerContent({
-  className,
+  className="",
   children,
   ...props
 }) {

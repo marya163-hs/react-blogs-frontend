@@ -6,6 +6,16 @@ import Comments from "../components/Comments";
 
 import DOMPurify from "dompurify";
 
+interface Blog{
+  id:number;
+  title:string;
+  description:string;
+  content:string;
+  imageLink: string | null;
+  category: string;
+  createdAt: string;
+}
+
 
 
 //when clocked on read more open this page
@@ -13,7 +23,7 @@ function BlogDetails() {
 
   const { id } = useParams();
 
-  const [blog, setBlog] = useState(null);
+  const [blog, setBlog] = useState <Blog | null>(null);
 
 
 
@@ -67,12 +77,38 @@ function BlogDetails() {
           <hr className="mb-6" />
 
       
-          <div dangerouslySetInnerHTML={{__html:cleanContent}}  className="text-gray-700 leading-relaxed [&_h1]:text-3xl [&_ol]:list-decimal [&_ol]:pl-4 [&_ul]:list-disc [&_ul]:pl-4 [&_p]:mb-4"/>
+          <div dangerouslySetInnerHTML={{__html:cleanContent}}  
+            className="
+                text-gray-700 
+                leading-relaxed 
+                [&_h1]:text-3xl
+                [&_h2]:text-2xl
+                [&_h3]:text-xl 
+                [&_ol]:list-decimal 
+                [&_ol]:list-inside 
+                [&_ol]:pl-6
+                [&_ul]:list-disc
+                [&_ul]:list-inside 
+                [&_ul]:pl-6
+                [&_li]:list-item
+                [&_li>p]:inline
+                [&_li]:my-1
+                [&_p]:mb-4 
+                [&_table]:w-full 
+                [&_table]:border-collapse 
+                [&_td]:border 
+                [&_td]:border-gray-400 
+                [&_td]:p-2 [&_th]:border 
+                [&_th]:border-gray-400 
+                [&_th]:p-2 
+                [&_th]:bg-gray-100
+                [&_a]:text-blue-600
+                [&_a]:underline"/>
   
 
       </div>
 
-      <Comments blogId={id} />
+      {id && <Comments blogId={id} />}
     
     </div>
   );

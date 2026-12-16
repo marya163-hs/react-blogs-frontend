@@ -23,6 +23,8 @@ const blogSchema= z.object({
   imageLink: z.string().optional()
 })
 
+type BlogData = z.infer<typeof blogSchema>;
+
 
 
 export default function EditBlog() {
@@ -35,7 +37,7 @@ export default function EditBlog() {
     control,
     reset,
     formState: {errors}
-  } = useForm({
+  } = useForm<BlogData>({
     resolver: zodResolver(blogSchema),
     defaultValues: {
       title: "",
@@ -75,7 +77,7 @@ export default function EditBlog() {
   
   }, [id, reset]);
 
-  async function handleEdit(data) {
+  async function handleEdit(data: BlogData) {
 
     const response = await fetch(
       `http://localhost:5000/api/blogs/${id}`,
@@ -96,7 +98,7 @@ export default function EditBlog() {
   
     if (response.ok) {
       toast.success("Blog updated successfully");
-      await onEdit();
+      navigate ("/");
     } else {
       toast.error("Update failed");
     }

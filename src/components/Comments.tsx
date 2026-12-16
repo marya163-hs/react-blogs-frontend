@@ -7,18 +7,37 @@ import useAuthStore from "../store/authStore";
 
 import { toast } from "sonner";
 
-export default function Comments({ blogId }) {
+import type React from "react";
 
-  const [comments, setComments] = useState([]);
-  const [content, setContent] = useState("");
+interface CommentsProps {
+  blogId : number | string
+}
+
+interface Comment {
+  id:number;
+  authorId: number;
+  blogId: number;
+  content: string;
+  createdAt:string;
+  updatedAt: string;
+  author: {
+    id:number;
+    email: string;
+  }
+}
+
+export default function Comments({ blogId }: CommentsProps) {
+
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [content, setContent] = useState<string>("");
 
   const token = localStorage.getItem("token");
 
   const user = useAuthStore((state)=>state.user);
 
 
-  const [editingId , setEditingId] =useState(null);
-  const [editContent , setEditContent]=useState("");
+  const [editingId , setEditingId] =useState<number | null>(null);
+  const [editContent , setEditContent]=useState<string>("");
 
 
   async function fetchcomments(){
@@ -41,7 +60,7 @@ export default function Comments({ blogId }) {
     fetchcomments(); 
   }, [blogId]);
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
   
     const response = await fetch(
@@ -68,7 +87,7 @@ export default function Comments({ blogId }) {
     }
   }
 
-  async function handleDelete(id){
+  async function handleDelete(id: number){
     if (!confirm ("Delete this comment?")) return;
 
     const response = await fetch (`http://localhost:5000/api/comments/${id}`,{
@@ -84,7 +103,7 @@ export default function Comments({ blogId }) {
     }
   }
 
-  async function handleEdit(id){
+  async function handleEdit(id: number){
     if (!editContent.trim()) return;
 
     const response = await fetch(`http://localhost:5000/api/comments/${id}`,{
@@ -122,7 +141,7 @@ export default function Comments({ blogId }) {
           <Textarea
             placeholder="Write your comment..."
             value={content}
-            onChange={(e) => setContent(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setContent(e.target.value)}
             required
           />
           <div className="flex justify-end">
@@ -168,7 +187,7 @@ export default function Comments({ blogId }) {
               {editingId === comment.id ? (
                 <div className="flex flex-col gap-3">
 
-                  <Textarea value={editContent} onChange={(e) => setEditContent(e.target.value)}/>
+                  <Textarea value={editContent} onChange={(e:React.ChangeEvent<HTMLTextAreaElement>) => setEditContent(e.target.value)}/>
 
                   <div className="flex gap-2">
 

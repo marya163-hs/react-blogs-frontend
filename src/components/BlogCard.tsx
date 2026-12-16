@@ -15,9 +15,20 @@ import {
 
 import { toast } from "sonner";
 
+interface BlogCardProps {
+  id:number;
+  title:string;
+  description:string;
+  image?: string | null;
+  category?: string;
+  date: string;
+  role?: string;
+  onDelete: () => Promise<void>;
+}
+
 
 {/*this component use props for each blog information*/}
-function BlogCard ({id , title , description , image , category , date , role, onDelete}) {
+function BlogCard ({id , title , description , image , category , date , role, onDelete}: BlogCardProps) {
 
   async function handleDelete() {
 
@@ -55,7 +66,7 @@ function BlogCard ({id , title , description , image , category , date , role, o
 
     {/*image of blogs*/}
     <div className="overflow-hidden">
-      <img src={image} alt={title} className="w-full h-82 object-cover group-hover:scale-105 transition duration-500"></img> 
+      <img src={image ?? undefined} alt={title} className="w-full h-82 object-cover group-hover:scale-105 transition duration-500"></img> 
     </div>
 
     <CardHeader className="flex flex-col items-start gap-3">

@@ -1,6 +1,21 @@
 import {create} from "zustand";
 
-const useAuthStore = create((set, get)=>({
+interface User {
+  id: number;
+  email: string;
+  role: "ADMIN" | "USER";
+  createedAt: string ;
+}
+
+interface AuthState{
+  user: User | null ;
+  loading : boolean;
+  initialized: boolean ;
+  setUser: (user:User | null ) => void;
+  fetchUser: ()=> Promise<void>;
+}
+
+const useAuthStore = create<AuthState>()((set, get)=>({
   user:null,
   loading:true,
   initialized: false,

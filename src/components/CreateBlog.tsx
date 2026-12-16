@@ -24,6 +24,8 @@ const blogSchema= z.object({
   imageLink: z.string().optional()
 })
 
+type BlogData= z.infer<typeof blogSchema>;
+
 export default function CreateBlog() {
 
   const navigate = useNavigate();
@@ -33,7 +35,7 @@ export default function CreateBlog() {
     handleSubmit,
     control,
     formState: {errors}
-  }= useForm({
+  }= useForm<BlogData>({
     resolver: zodResolver(blogSchema),
     defaultValues:{
       title: "",
@@ -43,7 +45,7 @@ export default function CreateBlog() {
     }
   })
 
-  async function handleCreate (data) {
+  async function handleCreate (data: BlogData ) {
     const token = localStorage.getItem("token");
     console.log("token exists:" , !!token);
 

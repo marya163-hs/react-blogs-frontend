@@ -6,7 +6,7 @@ import {
 } from "react-aria-components"
 
 function Textarea({
-  className,
+  className="",
   ...props
 }) {
   return (

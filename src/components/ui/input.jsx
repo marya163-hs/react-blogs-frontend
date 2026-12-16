@@ -6,8 +6,8 @@ import {
 } from "react-aria-components"
 
 function Input({
-  className,
-  type,
+  className="",
+  type="",
   ...props
 }) {
   return (
