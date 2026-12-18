@@ -34,12 +34,12 @@ function Header () {
 
   {/*what we want in header*/}
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <header className=" bg-white/90 border-b border-slate-200 backdrop-blur-md shadow-sm sticky top-0 z-50">
 
       <div className=" max-w-7xl mx-auto px-3 md:px-6 py-3 md:py-5 flex items-center justify-between">
 
         {/*logo in header*/}
-        <Link to="/" onClick={()=> window.scrollTo(0,0)} className=" text-2xl font-bold text-slate-900">
+        <Link to="/" onClick={()=> window.scrollTo(0,0)} className=" text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
           Blog <span className="text-blue-600">Space</span>
         </Link>
 
@@ -47,10 +47,10 @@ function Header () {
         <nav className="hidden md:flex items-center gap-8 text-gray-600 font-medium">
 
           {/*home link, when clicked on home open the home page*/}
-          <Link to="/" onClick={()=> window.scrollTo(0,0)} className="hover:text-blue-600 transition" >Home</Link>
+          <Link to="/" onClick={()=> window.scrollTo(0,0)} className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-200" >Home</Link>
 
           {/*blogs link, when clicked on blogs open the blogs page*/}
-          <a href="#blogs" className="hover:text-blue-600 transition" >Blogs</a>
+          <a href="#blogs" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors duration-200" >Blogs</a>
 
         </nav>
 
@@ -59,7 +59,7 @@ function Header () {
 
           {/*Login button*/}
           {!user && <Link to="/login">
-            <Button className="bg-slate-900 hover:bg-blue-600 font-bold px-8 py-5">Login</Button>
+            <Button className="rounded-lg bg-blue-600 hover:bg-blue-800 text-white px-6 font-bold">Login</Button>
           </Link>}
           <div className="flex flex-row items-center justify-between gap-5">
           {user && user.role !== "ADMIN" && ( <span className="hidden md:block text-sm">{user.email}</span>)}
@@ -67,7 +67,7 @@ function Header () {
                     <div className="hidden md:block"> 
 
                         <Link to="/blogs/create"> 
-                            <Button> Create Blog </Button>
+                            <Button className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white"> Create Blog </Button>
                         </Link>
 
                       </div>}
@@ -80,7 +80,7 @@ function Header () {
 
           )}
           {user && (
-            <Button onClick ={handlelogout}>
+            <Button onClick ={handlelogout} variant="outline" className="rounded-lg border-slate-200 hover:bg-red-50 hover:text-red-600">
               LogOut
             </Button>
           )}

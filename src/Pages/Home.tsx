@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
+import { ArrowRight , Search} from "lucide-react";
+
 import type React from "react";
 
 import {
@@ -107,25 +109,26 @@ function Home () {
       <main>
 
         {/*introducion of site*/}
-        <section className=" bg-slate-50 px-6 py-24 ">
+        <section className=" bg-linear-to-br from-blue-100 via-slate-50 to-white px-6 py-16 md:py-28 ">
 
           <div className="max-w-7xl mx-auto text-center">
 
             {/*title of page*/}
-            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-tight traching-tight">
               Read stories ,
-              <span className="text-blue-600"> Ideas </span>
+              <span className="bg-linear-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent"> Ideas </span>
                & inspiration
             </h1>
 
             {/*short explanation about site*/}
-            <p className="max-w-2xl mx-auto text-gray-500 text-lg leading-8">
+            <p className="max-w-xl mx-auto mt-6 text-slate-500 text-base md:text-lg leading-relaxed">
             Read great articles, learn new things, and find ideas for your daily life.
             </p>
 
             {/*bottun for going to blogs section*/}
-            <a href="#blogs" className="inline-block mt-9 bg-slate-900 text-white px-8 py-3 rounded-lg hover:bg-blue-600 transition">
+            <a href="#blogs" className="inline-flex items-center mt-8 gap-2 bg-blue-600 text-white px-7 py-3 rounded-full font-medium shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-300">
               Explore Blogs
+              <ArrowRight className="size-4"/>
             </a>
           </div>
         </section>
@@ -133,28 +136,29 @@ function Home () {
       
 
         {/*blogs section*/}
-        <section id="blogs" className="max-w-7xl mx-auto px-6 py-16">
+        <section id="blogs" className="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-16 scroll-mt-24">
 
           {/*title and explain about blog*/}
-          <div className="mb-10">
+          <div className="mb-10 flex flex-col md:flex-row md:items-center mf:justify-between gap-5">
 
-            <h2 className="text-3xl font-bold text-slate-900 mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 mb-2">
               Latest Articles
             </h2>
 
-            <Field orientation="horizontal">
-              <Input type="search" placeholder="Search..." value={search}
+            <p className="text-sm md:text-base text-gray-500">
+              Explore our latest stories and articles.
+            </p>
+
+          </div>
+
+          <Field orientation="horizontal" className="relative w-full md:w-80">
+              <Search className=" absolute left-3 top-1/2 -translate-1/2 size-4 text-slate-400 pointer-events-none"/>
+              <Input type="search" placeholder="Search..." value={search} className="h-11 pl-10 rounded-2xl bg-slate-50 border-slate-200 focus-visible:ring-blue-500"
                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>{ 
                         setSearch(e.target.value);
                       
                      }} />
             </Field>
-
-            <p className="text-gray-500">
-              Explore our latest stories and articles.
-            </p>
-
-          </div>
 
           {/*if info is not get yet*/}
           {loading && (
@@ -179,7 +183,7 @@ function Home () {
 
           {/*article card display grid*/}
           {!loading && !error && blogs.length > 0 && (
-             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-9 mt-8 md:mt-12">
 
              {/*with using map we create for each blog one card*/}
              {blogs

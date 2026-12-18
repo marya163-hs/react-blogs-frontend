@@ -61,31 +61,31 @@ function BlogCard ({id , title , description , image , category , date , role, o
   return (
 
   //main container for blogs cards
-  <Card className="relative mx-auto w-full max-w-sm pt-0">
+  <Card className="group relative mx-auto w-full h-full max-w-sm pt-0 overflow-hidden rounded-2xl border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
 
 
     {/*image of blogs*/}
     <div className="overflow-hidden">
-      <img src={image ?? undefined} alt={title} className="w-full h-82 object-cover group-hover:scale-105 transition duration-500"></img> 
+      <img src={image ?? undefined} alt={title} className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"></img> 
     </div>
 
     <CardHeader className="flex flex-col items-start gap-3">
     
-      <Badge variant="secondary" className="bg-blue-100 text-blue-700">{category}</Badge>
+      <Badge variant="secondary" className=" rounded-full bg-blue-50 text-blue-700 px-3 py-1">{category}</Badge>
       
-      <CardTitle>
+      <CardTitle className="text-xl font-bold text-slate-900 line-clamp-2">
         {title}
       </CardTitle>
 
-      <CardDescription>
+      <CardDescription className="text-sm leading-6 text-slate-500 line-clamp-3">
         {description}
       </CardDescription>
 
     </CardHeader>
 
-    <CardFooter className="flex w-full justify-between items-center">
+    <CardFooter className="mt-auto flex w-full flex-nowrap items-center gap-2 px-2 sm:px-4">
 
-      <Button asChild className="bg-blue-600 text-white">
+      <Button asChild size="sm" className="rounded-lg bg-blue-600 text-white hover:bg-blue-700 h-7 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm">
         <Link to ={`/blogs/${id}`}>Read More</Link>
       </Button>
 
@@ -93,17 +93,17 @@ function BlogCard ({id , title , description , image , category , date , role, o
         <div className="flex items-center gap-2">
 
           <Link to={`/blogs/${id}/edit`}>
-            <Button variant="outline">Edit</Button>
+            <Button variant="outline" className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm">Edit</Button>
           </Link>
 
-          <Button variant="destructive" onClick={handleDelete}>
+          <Button variant="destructive" className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"  onClick={handleDelete}>
             Delete
           </Button>
 
         </div>
       )}
 
-      <span className="text-sm text-gray-500">
+      <span className="ml-auto whitespace-nowrap text-[10px] sm:text-xs text-gray-500">
         {date}
       </span>
       
