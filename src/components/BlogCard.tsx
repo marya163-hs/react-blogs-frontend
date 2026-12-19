@@ -1,5 +1,5 @@
 
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 
 //from shadcn
 
@@ -15,6 +15,18 @@ import {
 
 import { toast } from "sonner";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
 interface BlogCardProps {
   id:number;
   title:string;
@@ -29,14 +41,10 @@ interface BlogCardProps {
 
 {/*this component use props for each blog information*/}
 function BlogCard ({id , title , description , image , category , date , role, onDelete}: BlogCardProps) {
+  
+  const location = useLocation();
 
   async function handleDelete() {
-
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this blog?"
-    );
-  
-    if (!confirmed) return;
   
     const token = localStorage.getItem("token");
   
@@ -86,7 +94,9 @@ function BlogCard ({id , title , description , image , category , date , role, o
     <CardFooter className="mt-auto flex w-full flex-nowrap items-center gap-2 px-2 sm:px-4">
 
       <Button asChild size="sm" className="rounded-lg bg-blue-600 text-white hover:bg-blue-700 h-7 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm">
-        <Link to ={`/blogs/${id}`}>Read More</Link>
+        <Link to ={`/blogs/${id}`}
+              state = {{ from: location.pathname + location.search }}
+        >Read More</Link>
       </Button>
 
       {role === "ADMIN" && (
@@ -96,9 +106,39 @@ function BlogCard ({id , title , description , image , category , date , role, o
             <Button variant="outline" className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm">Edit</Button>
           </Link>
 
-          <Button variant="destructive" className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"  onClick={handleDelete}>
-            Delete
-          </Button>
+          <AlertDialogTrigger>
+
+            <Button 
+              variant="destructive"
+              className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"
+            >
+              Delete
+            </Button>
+
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>
+                  Delete this blog ?
+                </AlertDialogTitle>
+
+                <AlertDialogDescription>
+                  This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel>
+                  Cancle
+                </AlertDialogCancel>
+
+                <AlertDialogAction onPress={handleDelete} variant="destructive">
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+              
+            
+          </AlertDialogTrigger>
 
         </div>
       )}

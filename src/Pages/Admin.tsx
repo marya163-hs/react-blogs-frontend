@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link , useSearchParams} from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard,Users , FileText , UserRound } from "lucide-react";
 import BlogCard from "../components/BlogCard";
@@ -23,6 +23,18 @@ import {
   PaginationLink,
 } from "@/components/ui/pagination";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
 import useAuthStore from "../store/authStore";
 
 interface Blog {
@@ -44,6 +56,9 @@ interface User {
 
 
 export default function Admin () {
+
+  const [searchParams , setSearchParams]= useSearchParams();
+
   const [activeTab , setActiveTab]=useState("blogs");
   const user= useAuthStore((state)=>state.user);
   const token = localStorage.getItem("token");
@@ -52,7 +67,7 @@ export default function Admin () {
 
   const [users , setUsers]=useState<User[]>([]);
 
-  const [page, setPage] = useState(1);
+  const page = Number(searchParams.get("page")) || 1;
   const take = 4;
   const skip = (page - 1) * take;
 
@@ -104,8 +119,7 @@ export default function Admin () {
   },[activeTab, token])
 
   async function handleDeleteUser(id: number){
-    if (!confirm ("are you sure to delete this user?")) return;
-    
+
     const response= await fetch(`http://localhost:5000/api/users/${id}`, {
 
       method:"DELETE",
@@ -202,7 +216,10 @@ export default function Admin () {
                     <PaginationPrevious
                       onClick={() => {
                         if (page > 1){
-                          setPage (page-1)
+                          setSearchParams(prev => {
+                            prev.set("page", String(page -1));
+                            return prev;
+                          })
                         }
                       }}
                       //if we are in page1 =>
@@ -222,7 +239,10 @@ export default function Admin () {
                     <PaginationNext
                       onClick={() => {
                         if (blogs.length === take) {
-                          setPage(page+1)
+                          setSearchParams(prev=> {
+                            prev.set("page", String(page+1));
+                            return prev;
+                          })
                         }
                       }}
                       //disable next on last page
@@ -273,9 +293,41 @@ export default function Admin () {
                     <TableCell> 
 
                       {user && item.id !== user.id &&(
-                        <Button variant="destructive" onClick={()=>handleDeleteUser(item.id)}> 
-                          Delete 
-                        </Button>
+                        <AlertDialogTrigger>
+
+                            <Button 
+                              variant="destructive"
+                              className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"
+                            >
+                              Delete
+                            </Button>
+                
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>
+                                  Delete this User ?
+                                </AlertDialogTitle>
+                
+                                <AlertDialogDescription>
+                                  This user and all their comments will be deleted. 
+                                  This action cannot be undone.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>
+                                  Cancle
+                                </AlertDialogCancel>
+                
+                                <AlertDialogAction onPress={()=> handleDeleteUser(item.id)} variant="destructive">
+                                  Delete
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          
+                        
+                        </AlertDialogTrigger>
+
                       )}
                     </TableCell>
                   </TableRow>

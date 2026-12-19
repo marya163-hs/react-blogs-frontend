@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { Link , useLocation } from "react-router-dom";
 
 import Comments from "../components/Comments";
 
@@ -22,6 +22,8 @@ interface Blog{
 function BlogDetails() {
 
   const { id } = useParams();
+
+  const location = useLocation();
 
   const [blog, setBlog] = useState <Blog | null>(null);
 
@@ -59,7 +61,7 @@ function BlogDetails() {
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-sm">
 
-          <Link to="/" className="text-blue-600 hover:underline">Back to Home</Link>
+          <Link to={`${location.state?.from || "/" }#blogs`} className="text-blue-600 hover:underline">Back to Home</Link>
 
           <h1 className="text-3xl font-bold mt-6 mb-4">{blog.title}</h1>
 

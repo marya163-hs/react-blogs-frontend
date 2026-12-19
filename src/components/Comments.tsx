@@ -9,6 +9,18 @@ import { toast } from "sonner";
 
 import type React from "react";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
 interface CommentsProps {
   blogId : number | string
 }
@@ -88,7 +100,7 @@ export default function Comments({ blogId }: CommentsProps) {
   }
 
   async function handleDelete(id: number){
-    if (!confirm ("Delete this comment?")) return;
+
 
     const response = await fetch (`http://localhost:5000/api/comments/${id}`,{
       method:"DELETE",
@@ -217,9 +229,40 @@ export default function Comments({ blogId }: CommentsProps) {
               )}
 
               {user && ( user.id === comment.authorId || user.role ==="ADMIN" ) && (
-                <Button variant = "destructive" size="sm" className="mt-3" onClick={() => handleDelete(comment.id)}>
-                  Delete
-                </Button>
+                <AlertDialogTrigger>
+
+                    <Button 
+                      variant="destructive"
+                      className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"
+                    >
+                      Delete
+                    </Button>
+        
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>
+                          Delete this commnet ?
+                        </AlertDialogTitle>
+        
+                        <AlertDialogDescription>
+                          Are you sure you want to Delete this comment?
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+        
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>
+                          Cancle
+                        </AlertDialogCancel>
+        
+                        <AlertDialogAction onPress={()=> handleDelete(comment.id)} variant="destructive">
+                          Delete
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                      
+                    
+                </AlertDialogTrigger>
+    
               
               )}
       

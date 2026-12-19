@@ -16,6 +16,8 @@ import { ArrowRight , Search} from "lucide-react";
 
 import type React from "react";
 
+import { useSearchParams } from "react-router-dom"
+
 import {
   Pagination,
   PaginationContent,
@@ -42,12 +44,19 @@ interface Blog{
 {/*home component*/}
 function Home () {  
 
+  const [searchParams , setSearchParams] = useSearchParams();
+
   const [blogs,setBlogs]=useState<Blog[]>([])
 
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch]=useState("");
+  const [search, setSearch] = useState(
+    searchParams.get("search") || ""
+  );
+  const debouncedSearch = searchParams.get("search")|| "";
 
-
+  useEffect(()=>{
+    setSearch(debouncedSearch);
+  },[debouncedSearch]);
+  
   const user =useAuthStore((state)=>state.user);
   const token= localStorage.getItem("token")
 
@@ -55,18 +64,22 @@ function Home () {
 
   const [error , setError]= useState('')
 
-  const [page, setPage] = useState(1);
+  const page= Number (searchParams.get("page")) || 1;
   const take = 4;
   const skip = (page - 1) * take;
 
   useEffect(()=>{
-    const timer = setTimeout(()=>{
-      setDebouncedSearch(search);
-      setPage(1);
-    }, 500);
+    if (search === debouncedSearch) return;
 
+    const timer = setTimeout(() => {
+      setSearchParams (prev => {
+        prev.set("search" , search);
+        prev.set("page","1");
+        return prev;
+      });
+    }, 500);
     return ()=> clearTimeout(timer);
-  },[search]);
+  },[search, debouncedSearch , setSearchParams]);
 
 
   async function fetchblogs(){
@@ -209,7 +222,10 @@ function Home () {
                     <PaginationPrevious
                       onClick={() => {
                         if (page > 1){
-                          setPage (page-1)
+                          setSearchParams (prev => {
+                            prev.set("page" , String(page - 1));
+                            return prev;
+                          })
                         }
                       }}
                       //if we are in page1 =>
@@ -229,7 +245,10 @@ function Home () {
                     <PaginationNext
                       onClick={() => {
                         if (blogs.length === take) {
-                          setPage(page+1)
+                          setSearchParams (prev => {
+                            prev.set("page" , String(page + 1));
+                            return prev;
+                          })
                         }
                       }}
                       //disable next on last page
