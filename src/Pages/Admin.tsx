@@ -3,6 +3,7 @@ import { Link , useSearchParams} from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard,Users , FileText , UserRound } from "lucide-react";
 import BlogCard from "../components/BlogCard";
+import { toast } from "sonner";
 
 import {
   Table,
@@ -131,7 +132,7 @@ export default function Admin () {
     if (response.ok) {
       setUsers(users.filter(user => user.id !== id))
     }else{
-      alert ("failed to delete user.")
+      toast.error ("failed to delete user.")
     }
   }
 

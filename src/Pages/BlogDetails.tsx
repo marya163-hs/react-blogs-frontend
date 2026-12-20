@@ -58,23 +58,23 @@ function BlogDetails() {
   const cleanContent =DOMPurify.sanitize(blog.content)
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-sm">
+    <div className="min-h-screen bg-slate-50 px-4 py-5 md:px-6 md:py-12 ">
+      <div className="max-w-4xl mx-auto bg-white p-5 rounded-3xl border border-slate-200 shadow-sm sm:p-8 md:p-10">
 
           <Link to={`${location.state?.from || "/" }#blogs`} className="text-blue-600 hover:underline">Back to Home</Link>
 
-          <h1 className="text-3xl font-bold mt-6 mb-4">{blog.title}</h1>
+          <h1 className="text-3xl font-bold mt-7 mb-5 leading-tight text-slate-900 md:text-4xl">{blog.title}</h1>
 
           {/*if image is available show it*/} 
           {blog.imageLink && (
             <img
               src={blog.imageLink}
               alt={blog.title}
-              className="w-full rounded-lg mb-6"
+              className="max-h-[480px] w-full rounded-lg mb-8 object-cover"
             />
           )}
 
-          <p className="text-lg text-gray-600 mb-6">{blog.description}</p>
+          <p className="text-lg mb-6 leading-8 text-slate-600 md:text-lg">{blog.description}</p>
 
           <hr className="mb-6" />
 

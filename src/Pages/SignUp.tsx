@@ -65,60 +65,61 @@ export default function Signup() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-20">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10 mx-auto ">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-9">
+          <h1 className="text-2xl font-bold mb-6">
+            Create Account
+          </h1>
 
-      <h1 className="text-2xl font-bold mb-6">
-        Create Account
-      </h1>
+          <form noValidate onSubmit={handleSubmit(handleSignUp)} className="flex flex-col gap-4">
 
-      <form noValidate onSubmit={handleSubmit(handleSignUp)} className="flex flex-col gap-4">
+            <Input
+              type="email"
+              placeholder="Email"
+              {...register("email")}
+            />
+            {errors.email && (
+              <p className="text-red-500 text-sm">
+                {errors.email.message}
+              </p>
+            )}
 
-        <Input
-          type="email"
-          placeholder="Email"
-          {...register("email")}
-        />
-        {errors.email && (
-          <p className="text-red-500 text-sm">
-            {errors.email.message}
-          </p>
-        )}
+            <Input
+              type="password"
+              placeholder="Password"
+              {...register("password")}
+            />
+            {errors.password && (
+              <p className="text-red-500 text-sm">
+                {errors.password.message}
+              </p>
+            )}
 
-        <Input
-          type="password"
-          placeholder="Password"
-          {...register("password")}
-        />
-        {errors.password && (
-          <p className="text-red-500 text-sm">
-            {errors.password.message}
-          </p>
-        )}
+            <Input
+              type="password"
+              placeholder="Confirm Password"
+              {...register("confirmPassword")}
 
-        <Input
-          type="password"
-          placeholder="Confirm Password"
-          {...register("confirmPassword")}
+            />
 
-        />
+            {errors.confirmPassword && (
+              <p className="text-red-500 text-sm">
+                {errors.confirmPassword.message}
+              </p>
+            )}
 
-        {errors.confirmPassword && (
-          <p className="text-red-500 text-sm">
-            {errors.confirmPassword.message}
-          </p>
-        )}
+            <Button type="submit">
+              Sign Up
+            </Button>
 
-        <Button type="submit">
-          Sign Up
-        </Button>
+            <p>{message}</p>
 
-        <p>{message}</p>
+            <Link to="/login">
+              Already have an account? Login
+            </Link>
 
-        <Link to="/login">
-          Already have an account? Login
-        </Link>
-
-      </form>
+          </form>
+      </div>
 
     </div>
   );

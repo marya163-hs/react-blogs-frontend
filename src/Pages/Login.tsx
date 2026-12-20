@@ -59,18 +59,18 @@ function Login () {
 
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+    <div className="flex min-h-screen bg-slate-50 px-4 py-10 items-center justify-center">
 
       <form noValidate onSubmit={handleSubmit(handleLogin)}
-            className="bg-white p-8 rounded-xl shadow-md w-96 flex flex-col gap-4">
+            className="bg-white p-8 sm:p-9 rounded-xl shadow-md shadow-slate-200/50 w-96 flex flex-col gap-4 border border-slate-200">
 
-        <h1 className="text-2xl font-bold text-center mb-6">Login</h1>
+        <h1 className="text-3xl font-bold text-center mb-5 text-slate-900">Login</h1>
 
         <input 
           type="email"
           placeholder="type ypur email"
           {...register("email")}
-          className="w-full border p-3 rounded pb-4"
+          className="w-full border border-slate-200 bg-slate-50 p-3 text-slate-800 outline-none transition rounded-xl pb-4 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           required
 
         />
@@ -85,7 +85,7 @@ function Login () {
           type="password"
           placeholder="enter your password"
           {...register("password")}
-          className="w-full border p-3 rounded pb-4"
+          className="w-full border border-slate-200 bg-slate-50 p-3 text-slate-800 outline-none transition rounded-xl pb-4 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           required
         />
 
@@ -96,14 +96,14 @@ function Login () {
         )}
 
 
-        <button type="submit" className="w-full bg-blue-600 text-white p-3 rounded mt-8">
+        <button type="submit" className="w-full bg-blue-600 text-white p-3 rounded-xl font-semibold transition hover:bg-blue-700 mt-4">
           Login
         </button>
-        <Link to="/signup">
+        <Link to="/signup" className="text-center text-sm font-medium text-blue-600 transition hover:text-blue-900">
           Don't have an account? Sign Up
         </Link>
 
-        <p className="text-center mt-4">
+        <p className="text-center mt-2 text-sm text-slate-600">
           {message}
         </p>
 

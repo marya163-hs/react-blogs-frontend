@@ -139,25 +139,26 @@ export default function Comments({ blogId }: CommentsProps) {
 
 
   return (
-    <div className="mt-10 pt-6 max-w-2xl mx-auto">
+    <div className="mt-14 pt-10 max-w-4xl border-t border-slate-200 mx-auto">
   
-      <h2 className="text-2xl font-bold mb-6">
+      <h2 className="text-2xl font-bold mb-6 text-slate-900 md:text-3xl">
         Comments
       </h2>
 
       {token ? (
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-3 mb-6"
+          className="flex flex-col gap-3 mb-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
         >
           <Textarea
             placeholder="Write your comment..."
             value={content}
             onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setContent(e.target.value)}
             required
+            className=" resize-y rounded-xl border-slate-200 bg-slate-50 text-slate-800 focus-visible:ring-blue-500"
           />
           <div className="flex justify-end">
-            <Button type="submit" className="px-4 py-4 bg-blue-900">
+            <Button type="submit" className="px-4 py-4 bg-blue-900 font-semibold text-white hover:bg-blue-700">
               Post Comment
             </Button>
 
@@ -179,7 +180,7 @@ export default function Comments({ blogId }: CommentsProps) {
 
       <div className="space-y-4">
           {comments.map((comment) => (
-            <div key={comment.id} className="border rounded-lg p-4 mb-4">
+            <div key={comment.id} className="border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md rounded-lg p-4 sm: mb-4">
 
               <div className="flex items-center gap-3 mb-4">
                 <UserRound className="w-8 h-8 text-blue-600 shrink-0"></UserRound>
