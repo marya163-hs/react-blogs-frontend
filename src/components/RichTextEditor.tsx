@@ -60,15 +60,15 @@ export default function RichTextEditor ({ content, onChange}: EditorProps ) {
   return (
     <div className="border rounded-md p-3">
 
-      <div className="flex gap-4 border-b pb-2 mb-3">
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleBold().run()}>B</Button>
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleItalic().run()}>I</Button>
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:1}).run()}>H1</Button>
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:2}).run()}>H2</Button>
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:3}).run()}>H3</Button>
-        <Button type="button" onClick={()=> setShowLink (!showLink)}>Link</Button>
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().insertTable({ rows:3, cols:3, withHeaderRow: true}).run()}>Table</Button>
-        <Button type="button" variant="outline" size="sm" onClick={()=> editor.chain().focus().toggleBulletList().run()}>List</Button>
+      <div className="flex flex-wrap gap-3 md:gap-4 border-b pb-3 mb-3">
+        <Button type="button" variant="outline" data-active={editor.isActive("bold")} size="sm" onClick={()=> editor.chain().focus().toggleBold().run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">B</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("italic")} size="sm" onClick={()=> editor.chain().focus().toggleItalic().run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">I</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("heading",{level:1})} size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:1}).run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">H1</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("heading",{level:2})} size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:2}).run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">H2</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("heading",{level:3})} size="sm" onClick={()=> editor.chain().focus().toggleHeading({level:3}).run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">H3</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("bold")} size="sm" onClick={()=> setShowLink (!showLink)} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">Link</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("table")} size="sm" onClick={()=> editor.chain().focus().insertTable({ rows:3, cols:3, withHeaderRow: true}).run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">Table</Button>
+        <Button type="button" variant="outline" data-active={editor.isActive("bulletList")} size="sm" onClick={()=> editor.chain().focus().toggleBulletList().run()} className="data-[active=true]:bg-blue-600 data-[active=true]:text-white data-[active=true]:hiver:bg-blue-700 transition-colors">List</Button>
       </div>
 
       {showLink && (
