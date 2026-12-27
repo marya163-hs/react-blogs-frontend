@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "react-router-dom";
-import { UserRound } from "lucide-react";
+import { UserRound, MessageCircle} from "lucide-react";
 import useAuthStore from "../store/authStore";
 
 import { toast } from "sonner";
@@ -170,11 +170,26 @@ export default function Comments({ blogId }: CommentsProps) {
         </form>
 
       ) : (
-        <Link to ="/login">
-          <Button className="w-full mb-6">
-            Login to post a comment
-          </Button>
-        </Link>
+
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white p-6 mb-8 text-center">
+
+          <MessageCircle className="size-12 p-3 rounded-full bg-blue-50 text-blue-600"/>
+
+          <h3 className="text-lg font-semibold text-slate-900">
+            Join the conversation
+          </h3>
+          
+          <p className="text-sm text-slate-500">
+            Login to share your thoughts about this article.
+          </p>
+
+          <Link to="/login">
+            <Button className="rounded-xl bg-blue-600 text-white px-6 hover:bg-blue-700">
+              Login to comment
+            </Button>
+          </Link>
+
+        </div>
 
       )}
   
@@ -218,7 +233,7 @@ export default function Comments({ blogId }: CommentsProps) {
                   </div>
                 </div>
               ):(
-                <p className="break-words">
+                <p className="wrap-break-word whitespace-pre-wrap text-slate-700 text-sm md:text-base leading-7">
                   {comment.content}
                 </p>
               )}
@@ -246,7 +261,7 @@ export default function Comments({ blogId }: CommentsProps) {
                     <AlertDialogContent>
                       <AlertDialogHeader>
                         <AlertDialogTitle>
-                          Delete this commnet ?
+                          Delete this comment ?
                         </AlertDialogTitle>
         
                         <AlertDialogDescription>
@@ -256,7 +271,7 @@ export default function Comments({ blogId }: CommentsProps) {
         
                       <AlertDialogFooter>
                         <AlertDialogCancel>
-                          Cancle
+                          Cancel
                         </AlertDialogCancel>
         
                         <AlertDialogAction onPress={()=> handleDelete(comment.id)} variant="destructive">

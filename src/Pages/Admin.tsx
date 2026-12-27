@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link , useSearchParams} from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard,Users , FileText , UserRound } from "lucide-react";
+import { LayoutDashboard,Users , FileText , UserRound, Plus, Trash2, ArrowLeft } from "lucide-react";
 import BlogCard from "../components/BlogCard";
 import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
 
 import {
   Table,
@@ -139,19 +140,19 @@ export default function Admin () {
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8">
 
-      <div className="flex items-start justify-between gap-2 mb-8">
+      <div className="flex items-start justify-between gap-2 mb-4 md:mb-8">
 
 
-        <div className="flex flex-col gap-6">
-          <h1 className="flex items-center gap-2 text-md md:text-3xl font-bold">
-            <LayoutDashboard/>
+        <div className="flex flex-col gap-2">
+          <h1 className="flex items-center gap-3 text-xl md:text-3xl font-bold text-slate-900">
+            <LayoutDashboard className="size-10 p-2 rounded-xl bg-blue-100 text-blue-600 md:size-12 shrink-0"/>
             Admin Dashboard
           </h1>
 
           {user && (
-            <div className="flex items-center gap-3 border rounded-lg p-2 md:p-4 mb-6">
+            <div className="flex items-center gap-3 border border-blue-100 bg-blue-50 rounded-2xl p-3 md:p-4 mb-6">
 
-              <UserRound className="w-8 h-8 shrink-0"></UserRound>
+              <UserRound className="size-11 p-2.5 rounded-full bg-blue-100 text-blue-600 shrink-0"></UserRound>
 
               <div className="min-w-0">
                 <p className="font-semibold text-md md:text-base">Administrator</p>
@@ -163,19 +164,36 @@ export default function Admin () {
 
         </div>
 
-        <Link to ="/" className="text-xs md:text-sm shrink-0 border border-gray-300 rounded-lg px-2 py-2  md:px-4 md:py-3">
+        <Link to ="/" className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold shrink-0 bg-blue-50 text-blue-600 hover:bg-blue-100  border border-gray-300 rounded-xl px-3 py-2  md:px-4 md:py-3 transition-colors duration-300">
+          <ArrowLeft className="size-4"/>
           Back to Home
         </Link>
       </div>
 
       <div className="flex gap-3 mb-6">
 
-        <Button variant={activeTab ==="blogs" ? "default" : "outline"} onClick={() => setActiveTab("blogs")}>
+        <Button
+           variant={activeTab ==="blogs" ? "default" : "outline"} 
+           onClick={() => setActiveTab("blogs")}
+           className={`h-11 px-6 rounded-xl font-semibold transition-all duration-300 ${
+            activeTab === "blogs"
+              ? "bg-blue-600 text-white hover:bg-blue-700"
+              : "bg-white text-slate-600 hover:bg-blue-50"
+          }`}           
+        >
           <FileText/>
           Blogs
         </Button>
 
-        <Button variant={activeTab ==="users" ? "default" : "outline"} onClick={() => setActiveTab("users")}>
+        <Button 
+          variant={activeTab ==="users" ? "default" : "outline"} 
+          onClick={() => setActiveTab("users")}
+          className={`h-11 px-6 rounded-xl font-semibold transition-all duration-300 ${
+            activeTab === "users"
+              ? "bg-blue-600 text-white hover:bg-blue-700"
+              : "bg-white text-slate-600 hover:bg-blue-50"
+          }`}
+        >
           <Users/>
           Users
         </Button>
@@ -184,11 +202,18 @@ export default function Admin () {
       {activeTab === "blogs" && (
         <div>
           <div className="flex items-center justify-between gap-3 mb-6">
-            <h2 className="text-xl font-bold">
+            <h2 className="text-xl md:text-2xl font-bold text-slate-900">
               Manage Blogs
             </h2>
             <Link to ="/blogs/create">
-              <Button>Create Blog</Button>
+              <Button 
+                className="h-10 px-4 rounded-xl bg-blue-600 text-white font-semibold
+                  hover:bg-blue-700 hover:shadow-md transition-all duration-300
+                  "
+              >
+                <Plus className="size-4"/>
+                Create Blog
+              </Button>
             </Link>
           </div>
 
@@ -262,16 +287,16 @@ export default function Admin () {
 
       {activeTab === "users" && (
         <div>
-          <h2 className="text-xl font-bold mb-6">
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 mb-6">
             Manage Users
           </h2>
 
-          <div className="w-full overflow-x-auto">
+          <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <Table>
 
-              <TableHeader>
+              <TableHeader className="bg-blue-50">
               
-                    <TableHead>Id</TableHead>
+                    <TableHead className="px-5 py-3">Id</TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Role</TableHead>
                     <TableHead>Joined</TableHead>
@@ -281,13 +306,25 @@ export default function Admin () {
 
               <TableBody>
                 {users.map(item=>(
-                  <TableRow key={item.id}>
+                  <TableRow key={item.id} className="hover:bg-slate-50 transition-colors">
 
-                    <TableCell>{item.id}</TableCell>
+                    <TableCell className="px-5 py-4">{item.id}</TableCell>
 
                     <TableCell>{item.email}</TableCell>
 
-                    <TableCell>{item.role}</TableCell>
+                    <TableCell>
+                      <Badge 
+                        data-role={item.role}
+                        className="rounded-full px-3 py-1 font-semibold 
+                          data-[role=ADMIN]:bg-blue-100
+                          data-[role=ADMIN]:text-blue-700
+                          data-[role=USER]:bg-slate-100
+                          data-[role=USER]:text-slate-600
+                        "
+                      >
+                        {item.role}
+                      </Badge>
+                    </TableCell>
 
                     <TableCell>{new Date(item.createdAt).toLocaleDateString("en-GB")}</TableCell>
 
@@ -298,8 +335,9 @@ export default function Admin () {
 
                             <Button 
                               variant="destructive"
-                              className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"
+                              className="h-7 sm:h-8 px-3 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-colors duration-300 text-xs sm:text-sm"
                             >
+                              <Trash2 className="size-4"/>
                               Delete
                             </Button>
                 

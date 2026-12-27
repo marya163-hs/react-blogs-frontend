@@ -121,7 +121,7 @@ function BlogDetails() {
                 [&_li>p]:inline
                 [&_li]:my-1
                 [&_p]:mb-4 
-                [&-p]:leading-8
+                [&_p]:leading-8
                 [&_table]:w-full 
                 [&_table]:border-collapse 
                 [&_td]:border 
