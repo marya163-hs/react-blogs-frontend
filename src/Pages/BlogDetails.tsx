@@ -5,6 +5,7 @@ import { Link , useLocation } from "react-router-dom";
 import Comments from "../components/Comments";
 
 import DOMPurify from "dompurify";
+import { ArrowLeft, CalendarDays } from "lucide-react";
 
 interface Blog{
   id:number;
@@ -61,31 +62,55 @@ function BlogDetails() {
     <div className="min-h-screen bg-slate-50 px-4 py-5 md:px-6 md:py-12 ">
       <div className="max-w-4xl mx-auto bg-white p-5 rounded-3xl border border-slate-200 shadow-sm sm:p-8 md:p-10">
 
-          <Link to={`${location.state?.from || "/" }#blogs`} className="text-blue-600 hover:underline">Back to Home</Link>
+          <Link 
+            to={`${location.state?.from || "/" }#blogs`} 
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-100 transition-colors"
+          
+          >
+            <ArrowLeft className="size-4"/>
+            Back to Home
+          </Link>
 
           <h1 className="text-3xl font-bold mt-7 mb-5 leading-tight text-slate-900 md:text-4xl">{blog.title}</h1>
+
+          <div className="flex items-center gap-2 text-sm text-slate-500 mb-6">
+            <CalendarDays className="size-4"/>
+            {new Date(blog.createdAt).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric"
+            })}
+          </div>
 
           {/*if image is available show it*/} 
           {blog.imageLink && (
             <img
               src={blog.imageLink}
               alt={blog.title}
-              className="max-h-[480px] w-full rounded-lg mb-8 object-cover"
+              className="max-h-[480px] w-full rounded-2xl border border-slate-100 shadow-sm mb-8 object-cover"
             />
           )}
 
           <p className="text-lg mb-6 leading-8 text-slate-600 md:text-lg">{blog.description}</p>
 
-          <hr className="mb-6" />
+          <hr className="my-8 border-slate-200" />
 
       
           <div dangerouslySetInnerHTML={{__html:cleanContent}}  
             className="
-                text-gray-700 
+                text-base
+                md:text-lg
+                text-slate-700 
                 leading-relaxed 
                 [&_h1]:text-3xl
+                [&_h1]:font-bold
+                [&_h1]:my-6
                 [&_h2]:text-2xl
-                [&_h3]:text-xl 
+                [&_h2]:font-semibold
+                [&_h2]:my-5
+                [&_h3]:text-xl
+                [&_h3]:font-semibold
+                [&_h3]:my-4
                 [&_ol]:list-decimal 
                 [&_ol]:list-inside 
                 [&_ol]:pl-6
@@ -96,6 +121,7 @@ function BlogDetails() {
                 [&_li>p]:inline
                 [&_li]:my-1
                 [&_p]:mb-4 
+                [&-p]:leading-8
                 [&_table]:w-full 
                 [&_table]:border-collapse 
                 [&_td]:border 

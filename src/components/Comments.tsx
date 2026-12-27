@@ -141,8 +141,12 @@ export default function Comments({ blogId }: CommentsProps) {
   return (
     <div className="mt-14 pt-10 max-w-4xl border-t border-slate-200 mx-auto">
   
-      <h2 className="text-2xl font-bold mb-6 text-slate-900 md:text-3xl">
+      <h2 className="flex items-center gap-3 text-2xl font-bold mb-6 text-slate-900 md:text-3xl">
         Comments
+
+        <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-600">
+          {comments.length}
+        </span>
       </h2>
 
       {token ? (
@@ -180,10 +184,10 @@ export default function Comments({ blogId }: CommentsProps) {
 
       <div className="space-y-4">
           {comments.map((comment) => (
-            <div key={comment.id} className="border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md rounded-lg p-4 sm: mb-4">
+            <div key={comment.id} className="border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md rounded-2xl p-4 sm:p-6 mb-4 duration-300">
 
               <div className="flex items-center gap-3 mb-4">
-                <UserRound className="w-8 h-8 text-blue-600 shrink-0"></UserRound>
+                <UserRound className="size-11 p-2.5 rounded-full bg-blue-50 text-blue-600 shrink-0"></UserRound>
 
                 <div className="min-w-0">
 
@@ -220,7 +224,7 @@ export default function Comments({ blogId }: CommentsProps) {
               )}
 
               {user && user.id === comment.authorId && (
-                <Button variant="outline" size="sm" className="mt-3 mr-2" onClick={()=> {
+                <Button variant="outline" size="sm" className="mt-4 mr-2 rounded-lg border-blue-200 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-colors duration-300" onClick={()=> {
                   setEditingId(comment.id);
                   setEditContent(comment.content);
                 }}
@@ -234,7 +238,7 @@ export default function Comments({ blogId }: CommentsProps) {
 
                     <Button 
                       variant="destructive"
-                      className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"
+                      className="mt-4 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-colors duration-300"
                     >
                       Delete
                     </Button>
