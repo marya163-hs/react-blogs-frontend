@@ -334,7 +334,7 @@ export default function Admin () {
                         <AlertDialogTrigger>
 
                             <Button 
-                              aria-lable="Delete user"
+                              aria-label="Delete user"
                               variant="destructive"
                               className="h-7 sm:h-8 px-3 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-colors duration-300 text-xs sm:text-sm"
                             >

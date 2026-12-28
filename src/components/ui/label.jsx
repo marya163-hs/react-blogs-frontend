@@ -4,7 +4,7 @@ import { LabelContext, Label as LabelPrimitive } from "react-aria-components";
 
 function Label({
   className="",
-  htmlFor = undefined,
+  htmlFor = "",
   slot= undefined,
   ...props
 }) {

@@ -2,6 +2,7 @@
 import { Input } from "@/components/ui/input";
 
 import {Button} from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 
 
 import RichTextEditor from "./RichTextEditor";
@@ -10,9 +11,10 @@ import {useForm, Controller} from "react-hook-form";
 import { z } from "zod";
 import {zodResolver } from "@hookform/resolvers/zod";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 import { toast } from "sonner";
+import { FilePlus, Send , ArrowLeft} from "lucide-react";
 
 const blogSchema= z.object({
   title: z.string().trim().min(1,"title is required"),
@@ -74,32 +76,58 @@ export default function CreateBlog() {
   return(
     
       
-      <div className="max-w-4xl mx-auto p-6">
-
-          <h1 className="text-3xl font-bold">
+      <div className="max-w-4xl mx-auto px-4 py-6 md:p-8">
+          
+          <Link 
+            to="/"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 mb-6 text-sm
+              font-semibold text-blue-600 hover:bg-blue-100 transition-colors"
+          >
+            <ArrowLeft className="size-4"/>
+            Back to Home
+          </Link>
+          
+          <h1 className="flex items-center gap-4 text-2xl md:text-3xl font-bold text-slate-900">
+            <FilePlus className="size-10 p-2 rounded-xl bg-blue-100 text-blue-600 shrink-0"/>
             Create Blog
           </h1>
 
-          <p className="text-gray-500 mb-6 mt-2">
+          <p className=" text-sm md:text-base text-gray-500 mb-8 mt-2">
             Create and Publish a new article.
           </p>
       
 
-          <form noValidate className="space-y-4" onSubmit={handleSubmit(handleCreate)}>
+          <form noValidate className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 md:p-8 shadow-sm" onSubmit={handleSubmit(handleCreate)}>
 
-              <Input placeholder="Title of article" {...register("title")}/>
-              {errors.title && (
-                <p className="text-red-500 text-sm">
-                  {errors.title.message}
-                </p>
-              )}
+              <div className="flex flex-col gap-2">
+                  <Label htmlFor="title">Title</Label>
+                  <Input 
+                    id="title"
+                    placeholder="Title of article" 
+                    {...register("title")}
+                    className="h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-800 focus-visible:ring-blue-500"  
+                  />
+                  {errors.title && (
+                    <p className="text-red-500 text-sm">
+                      {errors.title.message}
+                    </p>
+                  )}
+              </div>
 
-              <Input placeholder="description" {...register("description")}/>
-              {errors.description && (
-                <p className="text-red-500 text-sm">
-                  {errors.description.message}
-                </p>
-              )}
+              <div className="flex flex-col gap-2">
+                  <Label htmlFor="description">Description</Label>
+                  <Input 
+                    id="description"
+                    placeholder="description" 
+                    {...register("description")}
+                    className="h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-800 focus-visible:ring-blue-500"  
+                  />
+                  {errors.description && (
+                    <p className="text-red-500 text-sm">
+                      {errors.description.message}
+                    </p>
+                  )}
+              </div>
               
               <Controller 
                 name="content"
@@ -114,10 +142,28 @@ export default function CreateBlog() {
                   {errors.content.message}
                 </p>
               )}
+              
+              
+              <div className="flex flex-col gap-2">
+                  <Label htmlFor="imageLink">Image Link</Label>
+                  <Input 
+                    id="imageLink"
+                    placeholder="Image Link" 
+                    {...register("imageLink")}
+                    className="h-11 rounded-xl border-slate-200 bg-slate-50 text-slate-800 focus-visible:ring-blue-500"  
+                  />
+              </div>
 
-              <Input placeholder="Image Link" {...register("imageLink")}/>
+              <Button type="submit"
+                  className="w-full sm:w-auto h-11 px-8 rounded-xl bg-blue-600 text-white font-semibold 
+                    hover:bg-blue-700 hover:shadow-md transition-all duration-300
+                  "
+              >
 
-              <Button type="submit">Publish</Button>
+                <Send className="size-4"/>
+                Publish
+              
+              </Button>
 
           </form>
 

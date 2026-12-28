@@ -91,59 +91,62 @@ function BlogCard ({id , title , description , image , category , date , role, o
 
     </CardHeader>
 
-    <CardFooter className="mt-auto flex w-full flex-nowrap items-center gap-2 px-2 sm:px-4">
+    <CardFooter className="mt-auto flex w-full flex-col items-start gap-3 px-2 sm:px-4">
 
-      <Button asChild size="sm" className="rounded-lg bg-blue-600 text-white hover:bg-blue-700 h-7 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm">
-        <Link to ={`/blogs/${id}`}
-              state = {{ from: location.pathname + location.search }}
-        >Read More</Link>
-      </Button>
+      <div className="flex items-center gap-2 w-full">
+          <Button asChild size="sm" className="flex-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 h-9 px-2 text-xs xl:px-3">
+            <Link to ={`/blogs/${id}`}
+                  state = {{ from: location.pathname + location.search }}
+            >Read More</Link>
+          </Button>
 
-      {role === "ADMIN" && (
-        <div className="flex items-center gap-2">
+          {role === "ADMIN" && (
+            <div className="flex flex-1 min-w-0 items-center gap-2">
 
-          <Link to={`/blogs/${id}/edit`}>
-            <Button variant="outline" className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm">Edit</Button>
-          </Link>
+              <Link to={`/blogs/${id}/edit`} className="flex-1">
+                <Button variant="outline" className="w-full h-9 px-2 text-xs xl:px-3">Edit</Button>
+              </Link>
 
-          <AlertDialogTrigger>
+              <AlertDialogTrigger>
 
-            <Button 
-              variant="destructive"
-              className="h-7 sm:h-9 px-2 sm:px-3 text-xs sm:text-sm"
-            >
-              Delete
-            </Button>
-
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>
-                  Delete this blog ?
-                </AlertDialogTitle>
-
-                <AlertDialogDescription>
-                  This action cannot be undone.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-
-              <AlertDialogFooter>
-                <AlertDialogCancel>
-                  Cancle
-                </AlertDialogCancel>
-
-                <AlertDialogAction onPress={handleDelete} variant="destructive">
+                <Button 
+                  variant="destructive"
+                  className="flex-1 h-9 px-2 text-xs xl:px-3"
+                >
                   Delete
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-              
-            
-          </AlertDialogTrigger>
+                </Button>
 
-        </div>
-      )}
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>
+                      Delete this blog ?
+                    </AlertDialogTitle>
 
-      <span className="ml-auto whitespace-nowrap text-[10px] sm:text-xs text-gray-500">
+                    <AlertDialogDescription>
+                      This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>
+                      Cancle
+                    </AlertDialogCancel>
+
+                    <AlertDialogAction onPress={handleDelete} variant="destructive">
+                      Delete
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+                  
+                
+              </AlertDialogTrigger>
+
+            </div>
+          )}
+
+      </div>
+
+      <span className="order-first text-xs text-slate-500">
         {date}
       </span>
       

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams,useNavigate } from "react-router-dom";
+import { useParams,useNavigate , Link} from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,6 +12,8 @@ import { z } from "zod";
 import {zodResolver } from "@hookform/resolvers/zod";
 
 import {toast} from "sonner";
+
+import { FilePenLine , Save, ArrowLeft} from "lucide-react";
 
 const blogSchema= z.object({
   title: z.string().trim().min(1,"title is required"),
@@ -105,25 +107,37 @@ export default function EditBlog() {
   }
 
   return (
-      <div className="max-w-4xl mx-auto p-6">
+      <div className="max-w-4xl mx-auto px-4 py-6 md:p-8">
 
-        <h1 className="text-3xl font-bold">
+          <Link 
+            to="/"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 mb-6 text-sm
+              font-semibold text-blue-600 hover:bg-blue-100 transition-colors"
+          >
+            <ArrowLeft className="size-4"/>
+            Back to Home
+          </Link>
+
+        <h1 className="flex items-center gap-3 text-2xl md:text-3xl font-bold text-slate-900">
+          <FilePenLine className="size-10 p-2 rounded-xl bg-blue-100 text-blue-600 shrink-0"/>
           Edit Blog
         </h1>
 
-        <p className="text-gray-500 mb-6 mt-2">
+        <p className="text-sm md:text-base text-slate-500 mb-8 mt-2">
           Update your article.
         </p>
       
 
-        <form noValidate onSubmit={handleSubmit(handleEdit)}>
+        <form noValidate onSubmit={handleSubmit(handleEdit)} className="rounded-2xl border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
 
-            <div className="flex flex-col gap-5 px-4">
+            <div className="flex flex-col gap-5">
 
                 <div className="flex flex-col gap-2">
                   <Label>Title</Label>
                   <Input
                     {...register("title")}
+                    className="h-11 rounded-xl border-slate-200
+                    bg-slate-50 text-slate-800 focus-visible:ring-blue-500"
                   />
                   {errors.title && (
                     <p className="text-red-500 text-sm">
@@ -136,6 +150,8 @@ export default function EditBlog() {
                   <Label>Description</Label>
                   <Textarea
                     {...register("description")}
+                    className="rounded-xl border-slate-200 bg-slate-50
+                      text-slate-800 focus-visible:ring-blue-500"
                   />
                   {errors.description && (
                     <p className="text-red-500 text-sm">
@@ -149,6 +165,8 @@ export default function EditBlog() {
                   <Label>Image Link</Label>
                   <Input
                     {...register("imageLink")}
+                    className="h-11 rounded-xl border-slate-200
+                    bg-slate-50 text-slate-800 focus-visible:ring-blue-500"
                   />
                   {errors.imageLink && (
                     <p className="text-red-500 text-sm">
@@ -174,7 +192,16 @@ export default function EditBlog() {
                   )}
                 </div>
 
-                <Button type="submit">Save Changes</Button>
+                <Button 
+                  type="submit"
+                  className="w-full sm:w-auto sm:self-start h-11 px-8 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700
+                  hover:shadow-md transition-all duration-300"
+                >
+
+                  <Save className="size-4"/>
+                  Save Changes
+                  
+                </Button>
 
               
 
